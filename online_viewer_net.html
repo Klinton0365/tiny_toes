@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TinyToes — Trusted, Verified Nanny Care in India</title>
+<meta name="description" content="TinyToes connects Indian families with verified, trained nannies for live-in, day, Japa and flexi childcare. Aadhaar-verified, police-checked, first-aid trained." />
+<meta property="og:title" content="TinyToes — Trusted Nanny Care" />
+<meta property="og:description" content="Verified, trained nannies for every stage of life." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --teal:#1f7a8c;--teal-dark:#145a66;--teal-light:#e0f2f1;
+  --yellow:#f9c74f;--peach:#f9844a;
+  --cream:#fff9f0;--grey:#4a4a4a;--white:#fff;
+  --green:#2e9e7e;--green-dark:#1f7a5c;
+  --red:#d9734f;--red-dark:#b4552f;
+  --shadow:0 8px 24px rgba(0,0,0,.08);
+  --shadow-sm:0 3px 12px rgba(0,0,0,.06);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.12);
+  --radius:18px;
+}
+body{font-family:'Nunito',sans-serif;color:var(--grey);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Quicksand',sans-serif;color:var(--teal-dark)}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:90%;max-width:1150px;margin:0 auto}
+.btn{display:inline-block;background:var(--peach);color:#fff;padding:12px 26px;border-radius:50px;font-weight:700;font-family:'Quicksand',sans-serif;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+.btn:hover{background:#e0703a;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.btn-outline:hover{background:var(--teal);color:#fff}
+.btn-wa{background:#25d366}.btn-wa:hover{background:#1eb955}
+section{padding:70px 0}
+.section-title{text-align:center;margin-bottom:12px;font-size:2rem}
+.section-sub{text-align:center;max-width:680px;margin:0 auto 44px;color:#666}
+
+/* HEADER */
+header{background:#fff;box-shadow:var(--shadow-sm);position:sticky;top:0;z-index:100}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-family:'Quicksand',sans-serif;font-size:1.55rem;font-weight:700;color:var(--teal-dark);letter-spacing:-.3px}
+.logo span{color:var(--peach)}
+.nav-links{display:flex;gap:24px;font-weight:600;font-size:.93rem}
+.nav-links a:hover{color:var(--peach)}
+.menu-toggle{display:none;font-size:1.8rem;background:none;border:none;color:var(--teal);cursor:pointer}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#e6f5f4 0%,#fff6ec 100%);padding:72px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.hero .tagline{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--teal);letter-spacing:.3px;font-size:.95rem;margin-bottom:14px}
+.hero h1{font-size:2.7rem;line-height:1.15;margin-bottom:18px}
+.hero h1 span{color:var(--peach)}
+.hero p{font-size:1.06rem;margin-bottom:26px;color:#555;max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{background:#fff;padding:7px 14px;border-radius:50px;font-size:.82rem;font-weight:600;box-shadow:var(--shadow-sm)}
+.badge::before{content:"✔";color:var(--teal);font-weight:700;margin-right:5px}
+.hero-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+
+/* SERVICES */
+.services{background:var(--cream)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:24px}
+.scard{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.3s}
+.scard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.sfig{height:180px;overflow:hidden;background:#f0f0f0}
+.sfig img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.scard:hover .sfig img{transform:scale(1.05)}
+.sbody{padding:20px;display:flex;flex-direction:column;flex:1}
+.scard h3{font-size:1.13rem;margin-bottom:6px}
+.scard>p,.sbody>p{font-size:.93rem;color:#666}
+.sfee{background:#fff3e9;border-radius:12px;padding:13px 15px;margin-top:16px;font-size:.86rem}
+.sfee .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;flex-wrap:wrap}
+.sfee .label{color:#7a5a45}
+.sfee strong{color:var(--teal-dark);white-space:nowrap}
+.scard .btn{margin-top:16px;width:100%;padding:10px;font-size:.9rem;text-align:center}
+.soon{background:#f7f7f7}
+.soon:hover{transform:none;box-shadow:var(--shadow)}
+.soon .sfig{position:relative}
+.soon .sfig::after{content:"";position:absolute;inset:0;background:rgba(20,90,102,.55)}
+.soon .sfig img{filter:grayscale(.4)}
+.soon-badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--teal-dark);font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:50px;z-index:2}
+
+/* PRICING */
+.plans{background:#fdfdfd}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+.tab{font-family:'Quicksand',sans-serif;font-weight:700;font-size:.93rem;padding:11px 24px;border-radius:50px;border:2px solid #e2e2e2;background:#fff;color:var(--teal-dark);cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--teal)}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.panel-head{text-align:center;margin-bottom:28px}
+.panel-head h3{font-size:1.3rem;margin-bottom:5px}
+.panel-head p{color:#666;font-size:.93rem}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.pcard{background:#fff;border:2px solid #eee;border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;transition:.3s}
+.pcard:hover{transform:translateY(-5px);border-color:#d7ecef}
+.pcard.featured{border-color:var(--peach)}
+.pcard.featured::after{content:"Most Popular";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--peach);color:#fff;padding:4px 16px;border-radius:50px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.pname{font-family:'Quicksand',sans-serif;font-size:1.2rem;font-weight:700;color:var(--teal-dark)}
+.pvalid{display:inline-block;background:var(--teal-light);color:var(--teal-dark);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:50px;margin:8px 0 15px;align-self:flex-start}
+.pprice{font-family:'Quicksand',sans-serif;font-size:1.95rem;font-weight:700;color:var(--teal);line-height:1.1}
+.pgst{font-size:.8rem;color:#888;margin:5px 0 15px}
+.pdesc{font-size:.93rem;color:#555;margin-bottom:15px}
+.psal{background:#fff3e9;border-radius:10px;padding:11px 14px;font-size:.83rem;color:#7a5a45;margin-bottom:18px}
+.psal strong{color:var(--teal-dark)}
+.pcard .btn{margin-top:auto;width:100%;padding:11px;font-size:.9rem}
+.gst-note{text-align:center;font-size:.88rem;color:#777;margin-bottom:34px}
+
+/* pricing example strip */
+.calc-example{max-width:720px;margin:34px auto 0;background:#fff;border-radius:14px;padding:22px 26px;box-shadow:var(--shadow);border-left:5px solid var(--green);font-size:.93rem}
+.calc-example strong{color:var(--teal-dark)}
+.calc-example .total{display:block;margin-top:8px;font-family:'Quicksand',sans-serif;font-size:1.15rem;font-weight:700;color:var(--teal)}
+.calc-example .lines{color:#666;font-size:.88rem;margin-top:6px;line-height:1.7}
+
+/* FLEXI */
+.flexi{margin-top:42px;background:linear-gradient(135deg,#e0f2f1,#fff3e9);border-radius:var(--radius);padding:32px 28px;box-shadow:var(--shadow)}
+.flexi-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center}
+.flexi h3{font-size:1.3rem;margin-bottom:8px}
+.flexi p{font-size:.93rem;color:#555;margin-bottom:10px}
+.flexi .fprice{font-family:'Quicksand',sans-serif;font-size:1.7rem;font-weight:700;color:var(--teal)}
+.flexi .fsmall{font-size:.82rem;color:#7a5a45;margin-top:4px}
+.flexi-points{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:.85rem;font-weight:600;color:var(--teal-dark)}
+.flexi-points div::before{content:"✔ ";color:var(--green)}
+.pricing-note{margin-top:30px;background:#fff;border-left:5px solid var(--peach);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow);font-size:.9rem}
+
+/* SCOPE */
+.scope{background:var(--cream)}
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.slist{background:#fff;border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow)}
+.slist h4{font-size:1rem;margin-bottom:14px}
+.slist ul{list-style:none}
+.slist li{position:relative;padding-left:24px;margin-bottom:10px;font-size:.92rem;color:#555}
+.slist li::before{position:absolute;left:0;top:0;font-weight:700}
+.slist.inc{border-top:5px solid var(--green)}
+.slist.inc h4{color:var(--green-dark)}
+.slist.inc li::before{content:"✔";color:var(--green)}
+.slist.exc{border-top:5px solid var(--red)}
+.slist.exc h4{color:var(--red-dark)}
+.slist.exc li::before{content:"✕";color:var(--red)}
+.important{margin-top:30px;background:#fff;border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow);border-left:5px solid var(--teal)}
+.important h3{margin-bottom:16px;font-size:1.15rem}
+.important ul{list-style:none}
+.important li{position:relative;padding-left:22px;margin-bottom:11px;font-size:.92rem;color:#555}
+.important li::before{content:"•";position:absolute;left:0;color:var(--peach);font-weight:700;font-size:1.1rem}
+.important strong{color:var(--teal-dark)}
+
+/* STATS */
+.stats{background:var(--teal-dark);color:#fff;padding:52px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px;text-align:center}
+.stat .num{font-family:'Quicksand',sans-serif;font-size:2.2rem;font-weight:700;color:var(--yellow);line-height:1.1}
+.stat .lbl{font-size:.88rem;color:#cfe9ec;margin-top:4px}
+
+/* WHY */
+.why{background:#fff}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ccol{border-radius:var(--radius);padding:28px 24px}
+.cprob{background:#fff2ec;border:1px solid #f7dccf}
+.csol{background:#eaf7f4;border:1px solid #cfe9e1}
+.ccol>h3{font-size:1.15rem;margin-bottom:20px;padding-bottom:12px;border-bottom:1px dashed rgba(0,0,0,.12)}
+.cprob>h3{color:var(--red-dark)}
+.csol>h3{color:var(--green-dark)}
+.citem{background:#fff;border-radius:14px;padding:15px 17px;margin-bottom:13px;display:flex;gap:12px;box-shadow:var(--shadow-sm)}
+.citem:last-child{margin-bottom:0}
+.mark{flex-shrink:0;width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;margin-top:2px}
+.cprob .mark{background:var(--red)}
+.csol .mark{background:var(--green)}
+.citem h4{font-size:.96rem;margin-bottom:3px}
+.citem p{font-size:.88rem;color:#666}
+
+/* VERIFICATION */
+.verif{background:var(--cream)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.vcard{background:#fff;border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow)}
+.vnum{font-family:'Quicksand',sans-serif;font-size:1.6rem;font-weight:700;color:var(--peach);opacity:.9;margin-bottom:10px}
+.vcard h4{font-size:1rem;margin-bottom:8px}
+.vcard p{font-size:.9rem;color:#666}
+
+/* FOUNDER */
+.founder{background:#fff}
+.founder-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;max-width:960px;margin:0 auto}
+.founder-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:1/1.15}
+.founder-img img{width:100%;height:100%;object-fit:cover}
+.founder h2{text-align:left;margin-bottom:14px;font-size:1.85rem}
+.founder .lead{font-size:1.05rem;color:#555;margin-bottom:14px}
+.founder p{font-size:.97rem;color:#555;margin-bottom:14px}
+.founder .sig{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--teal);font-size:1.05rem;margin-top:22px}
+.founder .sig small{display:block;font-family:'Nunito',sans-serif;font-weight:400;color:#888;font-size:.82rem;margin-top:2px}
+.founder-quote{margin-top:22px;padding:16px 20px;background:var(--teal-light);border-radius:12px;font-style:italic;color:var(--teal-dark);font-size:.94rem}
+
+/* TESTIMONIALS */
+.testimonials{background:#e0f2f1}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.tcard{background:#fff;border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.tquote{font-size:.96rem;color:#555;font-style:italic;margin-bottom:18px;flex:1;position:relative;padding-left:22px}
+.tquote::before{content:"“";position:absolute;left:0;top:-8px;font-family:Georgia,serif;font-size:2.4rem;color:var(--peach);line-height:1}
+.thead{display:flex;align-items:center;gap:12px;margin-top:auto}
+.tavatar{width:46px;height:46px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-family:'Quicksand',sans-serif;font-weight:700;color:var(--teal-dark);font-size:1.05rem}
+.tavatar img{width:100%;height:100%;object-fit:cover}
+.tname{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--teal-dark);font-size:.95rem}
+.tmeta{font-size:.8rem;color:#888}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.cinfo h3{margin-bottom:14px}
+.cinfo .item{display:flex;gap:10px;margin-bottom:12px;font-size:.96rem;align-items:flex-start}
+.cinfo .item .ic{flex-shrink:0;width:22px;text-align:center}
+form{background:#fff;padding:32px;border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:.93rem}
+input,select,textarea{width:100%;padding:12px 15px;margin-bottom:16px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:1rem;background:#fafafa;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+textarea{resize:vertical;min-height:80px}
+form .btn{width:100%}
+.hp{position:absolute;left:-9999px;opacity:0}
+.form-success{display:none;background:var(--teal-light);border-radius:12px;padding:24px;text-align:center;color:var(--teal-dark)}
+.form-success h3{margin-bottom:8px}
+.form-success p{font-size:.94rem;color:#333;margin-bottom:14px}
+
+/* FOOTER */
+footer{background:var(--teal-dark);color:#cfe9ec;padding:52px 0 24px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;margin-bottom:32px}
+footer h4{color:#fff;margin-bottom:14px;font-size:1.02rem}
+footer a{display:block;margin-bottom:7px;font-size:.92rem;color:#cfe9ec}
+footer a:hover{color:var(--yellow)}
+footer p{font-size:.88rem;line-height:1.7}
+.fbottom{text-align:center;border-top:1px solid #2a6b75;padding-top:20px;font-size:.82rem;color:#a8c9cd}
+.fbottom .legal{font-size:.76rem;color:#8fb1b6;margin-top:6px;line-height:1.6}
+
+/* WhatsApp float */
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:999;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);transition:.25s}
+.wa-float:hover{transform:scale(1.08);box-shadow:0 10px 28px rgba(37,211,102,.55)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-grid,.contact-grid,.compare,.scope-grid,.flexi-grid,.founder-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.15rem}
+  .founder h2{text-align:center}
+  .founder-img{max-width:280px;margin:0 auto}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:#fff;padding:20px;box-shadow:var(--shadow);gap:15px}
+  .nav-links.active{display:flex}
+  .menu-toggle{display:block}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.75rem}
+  .section-title{font-size:1.55rem}
+  section{padding:52px 0}
+  .tab{padding:9px 16px;font-size:.85rem}
+  .stat .num{font-size:1.8rem}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Tiny<span>Toes</span></a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menu">☰</button>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Plans &amp; Pricing</a>
+      <a href="#scope">Scope</a>
+      <a href="#why">Why TinyToes</a>
+      <a href="#founder">Our Story</a>
+      <a href="#contact">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="tagline">Always by your side</div>
+      <h1>Trusted nannies for your <span>family</span></h1>
+      <p>Verified, trained, and background-checked nannies for live-in, day and Japa care — so your little one is safe, and you can breathe.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">Book a Nanny</a>
+        <a href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <div class="badges">
+        <div class="badge">Aadhaar Verified</div>
+        <div class="badge">Police Checked</div>
+        <div class="badge">First-Aid Trained</div>
+        <div class="badge">Replacement Guarantee</div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://unsplash.com/photos/AmwLlO7Uig0/download?w=900" alt="Indian mother holding her baby in warm Bengaluru light" loading="eager" />
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Right care. Right people. Right support. For every stage of life.</p>
+
+    <div class="sgrid">
+
+      <div class="scard">
+        <div class="sfig"><img src="https://unsplash.com/photos/AqFKAdMfPhA/download?w=600" alt="Indian family with a baby at home" loading="lazy" /></div>
+        <div class="sbody">
+          <h3>Live-In Nanny</h3>
+          <p>Round-the-clock care, living with your family.</p>
+          <div class="sfee">
+            <div class="row"><span class="label">TinyToes fee from</span><strong>₹15,999 + GST</strong></div>
+            <div class="row"><span class="label">Nanny salary from</span><strong>₹26,000/mo</strong></div>
+          </div>
+          <a href="#pricing" class="btn btn-outline">View Plans</a>
+        </div>
+      </div>
+
+      <div class="scard">
+        <div class="sfig"><img src="https://unsplash.com/photos/BmeQx1JKP8M/download?w=600" alt="Indian woman caring for a small child in Pune" loading="lazy" /></div>
+        <div class="sbody">
+          <h3>Day Nanny</h3>
+          <p>Reliable daytime care for your little one.</p>
+          <div class="sfee">
+            <div class="row"><span class="label">TinyToes fee from</span><strong>₹7,999 + GST</strong></div>
+            <div class="row"><span class="label">Nanny salary from</span><strong>₹15,000/mo</strong></div>
+          </div>
+          <a href="#pricing" class="btn btn-outline">View Plans</a>
+        </div>
+      </div>
+
+      <div class="scard">
+        <div class="sfig"><img src="https://unsplash.com/photos/L_CmgElC8SE/download?w=600" alt="Indian newborn baby sleeping peacefully" loading="lazy" /></div>
+        <div class="sbody">
+          <h3>Japa Care</h3>
+          <p>Specialised care for new mothers and newborns.</p>
+          <div class="sfee">
+            <div class="row"><span class="label">TinyToes fee from</span><strong>₹16,999 + GST</strong></div>
+            <div class="row"><span class="label">Nanny salary</span><strong>₹37,000/mo</strong></div>
+          </div>
+          <a href="#pricing" class="btn btn-outline">View Plans</a>
+        </div>
+      </div>
+
+      <div class="scard">
+        <div class="sfig"><img src="https://unsplash.com/photos/T11Z6ptdlUQ/download?w=600" alt="Indian mother and child spending time together" loading="lazy" /></div>
+        <div class="sbody">
+          <h3>Flexi Care</h3>
+          <p>Flexible childcare, whenever you need it.</p>
+          <div class="sfee">
+            <div class="row"><span class="label">Starting from</span><strong>₹2,000 + GST</strong></div>
+            <div class="row"><span class="label">Billed per</span><strong>Day</strong></div>
+          </div>
+          <a href="#contact" class="btn btn-outline">Book a Day</a>
+        </div>
+      </div>
+
+      <div class="scard soon">
+        <div class="sfig">
+          <span class="soon-badge">Coming Soon</span>
+          <img src="https://unsplash.com/photos/BmeQx1JKP8M/download?w=600" alt="Elderly care" loading="lazy" />
+        </div>
+        <div class="sbody">
+          <h3>Elderly Care</h3>
+          <p>Compassionate care for your loved ones.</p>
+          <div style="margin-top:16px"><span style="display:inline-block;background:#e8e8e8;color:#888;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:50px">Coming Soon</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PLANS & PRICING -->
+<section id="pricing" class="plans">
+  <div class="container">
+    <h2 class="section-title">Plans &amp; Pricing</h2>
+    <p class="section-sub" style="margin-bottom:8px">Simple plans for every stage. Choose how long you'd like care.</p>
+    <p class="gst-note">Prices are before 18% GST, which is shown at checkout.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="livein">Live-In Nanny</button>
+      <button class="tab" data-tab="day">Day Nanny</button>
+      <button class="tab" data-tab="japa">Japa Care</button>
+    </div>
+
+    <!-- LIVE-IN -->
+    <div class="panel active" id="livein">
+      <div class="panel-head">
+        <h3>Live-In Nanny plans</h3>
+        <p>Round-the-clock care, living with your family.</p>
+      </div>
+      <div class="pgrid">
+        <div class="pcard">
+          <div class="pname">Family</div>
+          <div class="pvalid">Valid 6 months</div>
+          <div class="pprice">₹15,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">Consistent care for your baby's development.</p>
+          <div class="psal">+ Nanny salary from <strong>₹26,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Live-In Nanny — Family (6 months)">Choose Family</button>
+        </div>
+
+        <div class="pcard featured">
+          <div class="pname">Forever</div>
+          <div class="pvalid">Valid 12 months</div>
+          <div class="pprice">₹29,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">Long-term care for a happier, healthier tomorrow.</p>
+          <div class="psal">+ Nanny salary from <strong>₹26,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Live-In Nanny — Forever (12 months)">Choose Forever</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY -->
+    <div class="panel" id="day">
+      <div class="panel-head">
+        <h3>Day Nanny plans</h3>
+        <p>Reliable daytime care for your little one.</p>
+      </div>
+      <div class="pgrid">
+        <div class="pcard">
+          <div class="pname">Hello</div>
+          <div class="pvalid">Valid 1 month</div>
+          <div class="pprice">₹7,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">A great way to get started with trusted care.</p>
+          <div class="psal">+ Nanny salary from <strong>₹15,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Day Nanny — Hello (1 month)">Choose Hello</button>
+        </div>
+
+        <div class="pcard">
+          <div class="pname">Together</div>
+          <div class="pvalid">Valid 3 months</div>
+          <div class="pprice">₹9,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">More time for stronger bonds and greater comfort.</p>
+          <div class="psal">+ Nanny salary from <strong>₹15,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Day Nanny — Together (3 months)">Choose Together</button>
+        </div>
+
+        <div class="pcard">
+          <div class="pname">Family</div>
+          <div class="pvalid">Valid 6 months</div>
+          <div class="pprice">₹15,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">Consistent daytime care for your child's development.</p>
+          <div class="psal">+ Nanny salary from <strong>₹15,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Day Nanny — Family (6 months)">Choose Family</button>
+        </div>
+
+        <div class="pcard featured">
+          <div class="pname">Forever</div>
+          <div class="pvalid">Valid 12 months</div>
+          <div class="pprice">₹29,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">Long-term daytime care for a happier, healthier tomorrow.</p>
+          <div class="psal">+ Nanny salary from <strong>₹15,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Day Nanny — Forever (12 months)">Choose Forever</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAPA -->
+    <div class="panel" id="japa">
+      <div class="panel-head">
+        <h3>Japa Care plans</h3>
+        <p>Specialised care for new mothers and newborns.</p>
+      </div>
+      <div class="pgrid">
+        <div class="pcard">
+          <div class="pname">Comfort</div>
+          <div class="pvalid">Valid 3 months</div>
+          <div class="pprice">₹16,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">Expert support during your most important days.</p>
+          <div class="psal">+ Nanny salary <strong>₹37,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Japa Care — Comfort (3 months)">Choose Comfort</button>
+        </div>
+
+        <div class="pcard featured">
+          <div class="pname">Complete</div>
+          <div class="pvalid">Valid 6 months</div>
+          <div class="pprice">₹24,999</div>
+          <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
+          <p class="pdesc">Extended support for a confident postpartum journey.</p>
+          <div class="psal">+ Nanny salary <strong>₹37,000/month</strong>, paid directly to her</div>
+          <button class="btn choose" data-plan="Japa Care — Complete (6 months)">Choose Complete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Worked example -->
+    <div class="calc-example">
+      <strong>Example — Day Nanny · Family plan (6 months):</strong>
+      <div class="lines">
+        ₹15,999 TinyToes fee + ₹2,880 (18% GST) + ₹90,000 nanny salary (₹15,000 × 6 months)
+      </div>
+      <span class="total">Total: ₹1,08,879</span>
+    </div>
+
+    <!-- FLEXI -->
+    <div class="flexi">
+      <div class="flexi-grid">
+        <div>
+          <h3>Flexi Care</h3>
+          <p>Need a helping hand for just one day? Convenient, short-duration childcare support without a long-term service plan.</p>
+          <p style="font-size:.88rem;color:#7a5a45"><strong>Day, Live-In, Japa</strong> · starting at</p>
+          <div class="fprice">₹2,000 + GST / day</div>
+          <div class="fsmall">₹2,000 – ₹3,500 depending on requirement · confirmed before booking</div>
+          <div class="flexi-points">
+            <div>Transparent pricing</div>
+            <div>Flexible options</div>
+            <div>Verified caregivers</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <a href="#contact" class="btn" style="margin-bottom:12px">Book a Day</a><br>
+          <p style="font-size:.9rem;margin:12px 0 8px">Not sure which plan suits your family?</p>
+          <a href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20which%20plan%20suits%20my%20family%3F" class="btn btn-wa" style="font-size:.88rem;padding:10px 22px" target="_blank" rel="noopener">Ask us on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-note">
+      <strong>What the TinyToes fee covers:</strong> Sourcing &amp; screening, Aadhaar verification, police verification, first-aid training, and our 48-hour replacement guarantee. Nanny salary is paid directly by you to the nanny each month. 18% GST applies on the TinyToes fee and is shown at checkout.
+    </div>
+
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section id="scope" class="scope">
+  <div class="container">
+    <h2 class="section-title">Scope of Work</h2>
+    <p class="section-sub">What your nanny will do — clear duties from day one, so everyone knows what to expect.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-scope="sjapa">Japa Nanny</button>
+      <button class="tab" data-scope="slivein">Live-In Nanny</button>
+      <button class="tab" data-scope="sday">Day Nanny</button>
+    </div>
+
+    <div class="panel active" id="sjapa">
+      <div class="panel-head">
+        <h3>Japa Nanny</h3>
+        <p>Specialised care for new mothers and newborns (0 – 6 months)</p>
+      </div>
+      <div class="scope-grid">
+        <div class="slist inc">
+          <h4>✔ Included</h4>
+          <ul>
+            <li>Newborn bathing, gentle oil massage and grooming</li>
+            <li>Feeding support, including breastfeeding positions, burping and bottle sterilisation</li>
+            <li>Diaper changes, hygiene and prevention of diaper rashes</li>
+            <li>Swaddling and helping establish a safe, comfortable sleep routine</li>
+            <li>Postpartum support, including gentle massage and assistance with the mother's rest and recovery</li>
+            <li>Washing and folding the baby's and mother's clothes</li>
+            <li>Keeping the baby's room, cot and feeding essentials clean</li>
+            <li>Monitoring feeding, sleeping and diaper routines and sharing daily updates</li>
+            <li>Supporting the mother with newborn handling and basic baby care guidance</li>
+          </ul>
+        </div>
+        <div class="slist exc">
+          <h4>✕ Not included</h4>
+          <ul>
+            <li>Cooking for the family or general household cleaning</li>
+            <li>Medical treatments, injections or nursing procedures</li>
+            <li>Care of other children or elderly family members</li>
+            <li>Heavy household work, laundry for the entire family or grocery shopping</li>
+            <li>Administering medicines without appropriate parental authorisation and instructions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="slivein">
+      <div class="panel-head">
+        <h3>Live-In Nanny</h3>
+        <p>Dedicated childcare support while residing in your home (24-hour live-in arrangement)</p>
+      </div>
+      <div class="scope-grid">
+        <div class="slist inc">
+          <h4>✔ Included</h4>
+          <ul>
+            <li>Feeding the child according to the parents' instructions and daily schedule</li>
+            <li>Bathing, dressing, diaper changes and personal hygiene</li>
+            <li>Supporting daytime naps, bedtime routines and overnight childcare needs</li>
+            <li>Preparing simple meals and snacks specifically for the child</li>
+            <li>Engaging the child in age-appropriate play, storytelling and learning activities</li>
+            <li>Washing and folding the child's clothes</li>
+            <li>Keeping the child's room, toys, bottles and feeding essentials clean</li>
+            <li>Accompanying the child for walks and outdoor activities with parental approval</li>
+            <li>Supporting the child's daily routine, including meals, sleep and activities</li>
+            <li>Sharing regular updates about the child's well-being and development</li>
+          </ul>
+        </div>
+        <div class="slist exc">
+          <h4>✕ Not included</h4>
+          <ul>
+            <li>Cooking for the entire family or general household cleaning</li>
+            <li>Deep cleaning, mopping, dishwashing or other domestic chores</li>
+            <li>Care of additional children or elderly family members unless specifically agreed</li>
+            <li>Medical or nursing procedures</li>
+            <li>Continuous work without adequate sleep, meals and rest breaks</li>
+            <li>Travelling outside the agreed location without prior discussion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="sday">
+      <div class="panel-head">
+        <h3>Day Nanny</h3>
+        <p>Reliable childcare at home during your selected daytime working hours</p>
+      </div>
+      <div class="scope-grid">
+        <div class="slist inc">
+          <h4>✔ Included</h4>
+          <ul>
+            <li>Feeding meals, milk and snacks according to the child's schedule</li>
+            <li>Bathing, dressing, diaper changes and potty-training assistance</li>
+            <li>Managing nap times and following the child's daily routine</li>
+            <li>Preparing simple meals and snacks specifically for the child</li>
+            <li>Engaging the child in age-appropriate games, reading, rhymes and activities</li>
+            <li>Supervising indoor and outdoor play in approved areas</li>
+            <li>Washing and folding the child's clothes</li>
+            <li>Keeping the child's room, toys and feeding items tidy</li>
+            <li>Supporting early learning, basic communication and daily habits</li>
+            <li>Providing daily updates on meals, naps, activities and overall well-being</li>
+          </ul>
+        </div>
+        <div class="slist exc">
+          <h4>✕ Not included</h4>
+          <ul>
+            <li>Cooking for the family or general household cleaning</li>
+            <li>Washing clothes or utensils for the entire household</li>
+            <li>Care of other children or elderly family members unless specifically agreed</li>
+            <li>Medical treatments or nursing procedures</li>
+            <li>Staying beyond the agreed working hours without prior approval</li>
+            <li>Overnight childcare unless separately arranged</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="important">
+      <h3>Important information</h3>
+      <ul>
+        <li><strong>Childcare first:</strong> All nanny responsibilities primarily focus on the child's safety, hygiene, comfort and development.</li>
+        <li><strong>Working arrangements:</strong> Day Nannies work during agreed shifts, while Live-In Nannies reside with the family and require appropriate rest and sleeping arrangements.</li>
+        <li><strong>Additional responsibilities:</strong> Any work outside the agreed scope must be discussed and approved beforehand and may involve additional salary.</li>
+        <li><strong>Safety:</strong> All care must follow age-appropriate safety practices and the parents' instructions. Medical concerns must be referred to qualified healthcare professionals.</li>
+        <li><strong>Individual requirements:</strong> Specific responsibilities may vary depending on the child's age, family's needs and the mutually agreed job description.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><div class="num">250+</div><div class="lbl">Verified nannies</div></div>
+    <div class="stat"><div class="num">800+</div><div class="lbl">Families served</div></div>
+    <div class="stat"><div class="num">4.8★</div><div class="lbl">Parent rating</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">Safety focused</div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="why">
+  <div class="container">
+    <h2 class="section-title">Why TinyToes</h2>
+    <p class="section-sub">Finding reliable care shouldn't be this hard. Indian families need safe, dependable care, but the search is still slow and uncertain. We're changing that.</p>
+
+    <div class="compare">
+      <div class="ccol cprob">
+        <h3>What families face today</h3>
+        <div class="citem"><span class="mark">✕</span><div><h4>Hard to find the right match</h4><p>Skills, experience, language and availability rarely line up.</p></div></div>
+        <div class="citem"><span class="mark">✕</span><div><h4>Little trust or verification</h4><p>Families can't see how a caregiver was checked.</p></div></div>
+        <div class="citem"><span class="mark">✕</span><div><h4>Caregivers leave without notice</h4><p>High attrition and no help with replacements.</p></div></div>
+        <div class="citem"><span class="mark">✕</span><div><h4>Unclear pricing and terms</h4><p>No standard plans, contracts or service levels.</p></div></div>
+      </div>
+
+      <div class="ccol csol">
+        <h3>How TinyToes helps</h3>
+        <div class="citem"><span class="mark">✔</span><div><h4>Verified and trained caregivers</h4><p>Rigorous screening, training and background checks.</p></div></div>
+        <div class="citem"><span class="mark">✔</span><div><h4>Right match, faster</h4><p>Smart matching based on your needs and preferences.</p></div></div>
+        <div class="citem"><span class="mark">✔</span><div><h4>Simple, convenient platform</h4><p>Book, manage and get support in one place.</p></div></div>
+        <div class="citem"><span class="mark">✔</span><div><h4>Reliable, ongoing support</h4><p>Quick replacements and a dedicated support team.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFICATION -->
+<section class="verif">
+  <div class="container">
+    <h2 class="section-title">Verified. Trained. Trusted.</h2>
+    <p class="section-sub">Every caregiver goes through our checks before she can be matched with your family.</p>
+
+    <div class="vgrid">
+      <div class="vcard"><div class="vnum">01</div><h4>KYC &amp; identity verification</h4><p>Government ID and address checked for every caregiver.</p></div>
+      <div class="vcard"><div class="vnum">02</div><h4>Background checks</h4><p>Police verification completed before anyone joins the TinyToes network.</p></div>
+      <div class="vcard"><div class="vnum">03</div><h4>Experience &amp; references</h4><p>Past childcare work and references are independently validated.</p></div>
+      <div class="vcard"><div class="vnum">04</div><h4>Training &amp; skill validation</h4><p>Baby care and newborn care modules, assessed by our team.</p></div>
+      <div class="vcard"><div class="vnum">05</div><h4>Ratings &amp; availability history</h4><p>Family feedback and reliability tracked over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" class="founder">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-img">
+        <img src="https://unsplash.com/photos/oMfyxkpV0vY/download?w=700" alt="Nandini Rao, founder of TinyToes" loading="lazy" />
+      </div>
+      <div>
+        <h2>Built by a parent, for parents</h2>
+        <p class="lead">"When my daughter was six months old, I went back to work. What followed was two months of interviews, background checks, and quiet worry — until we found the right person."</p>
+        <p>TinyToes exists because that search should not be this hard, or this lonely. Every nanny on our platform is someone I would trust with my own child — that's the bar, and it hasn't moved.</p>
+        <div class="founder-quote">"A good nanny becomes family. We just make sure that trust is earned, documented, and looked after."</div>
+        <div class="sig">Nandini Rao<small>Founder, TinyToes · Bengaluru</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">Loved by Indian Parents</h2>
+    <p class="section-sub">Real families, real experiences — shared with their permission.</p>
+
+    <div class="tgrid">
+
+      <div class="tcard">
+        <div class="tquote">Our Japa nanny, Lakshmi, stayed with us for the full three months after my delivery. She handled the baby, helped me recover, and never once made me feel like a guest in my own home. We still call her every Diwali.</div>
+        <div class="thead">
+          <div class="tavatar"><img src="https://unsplash.com/photos/bY8ffJZD2tE/download?w=100" alt="Meera Iyer" loading="lazy" /></div>
+          <div>
+            <div class="tname">Meera Iyer</div>
+            <div class="tmeta">Japa Care · Bengaluru · child age 4 months</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard">
+        <div class="tquote">Finding a day nanny for our two-year-old in Mumbai felt impossible until a friend recommended TinyToes. The nanny they matched is patient, spotless with hygiene, and our son now asks for her every morning.</div>
+        <div class="thead">
+          <div class="tavatar"><img src="https://unsplash.com/photos/8mk3fQmqWdo/download?w=100" alt="Aditi Sharma" loading="lazy" /></div>
+          <div>
+            <div class="tname">Aditi &amp; Rohit Sharma</div>
+            <div class="tmeta">Day Nanny · Mumbai · child age 2 years</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard">
+        <div class="tquote">We had a mismatch with our first nanny. TinyToes replaced her in two days, no drama, no extra charge. The second one has been with us for fourteen months. That replacement guarantee isn't just marketing — it's real.</div>
+        <div class="thead">
+          <div class="tavatar"><img src="https://unsplash.com/photos/oMfyxkpV0vY/download?w=100" alt="Kavitha Reddy" loading="lazy" /></div>
+          <div>
+            <div class="tname">Kavitha Reddy</div>
+            <div class="tmeta">Live-In Nanny · Hyderabad · child age 1 year</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard">
+        <div class="tquote">We only needed someone for three days while we travelled. TinyToes arranged a flexi nanny within hours, and the pricing was honest — no surprise charges at the end. I've recommended them to every mum in my building.</div>
+        <div class="thead">
+          <div class="tavatar"><img src="https://unsplash.com/photos/T11Z6ptdlUQ/download?w=100" alt="Anjali Nair" loading="lazy" /></div>
+          <div>
+            <div class="tname">Anjali Nair</div>
+            <div class="tmeta">Flexi Care · Chennai · child age 5 years</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Book a Nanny Today</h2>
+    <p class="section-sub">Tell us what you need. Our care team will call you within 24 hours with nanny profiles that match.</p>
+
+    <div class="contact-grid">
+      <div class="cinfo">
+        <h3>Get in Touch</h3>
+        <p style="margin-bottom:16px">We're here 7 days a week to help your family find the right caregiver.</p>
+        <div class="item"><span class="ic">📞</span><span>+91 98765 43210</span></div>
+        <div class="item"><span class="ic">✉️</span><span>care@tinytoes.in</span></div>
+        <div class="item"><span class="ic">🕒</span><span>Mon – Sun · 8 AM – 8 PM IST</span></div>
+        <div class="item"><span class="ic">📍</span><span>Koramangala, Bengaluru 560034</span></div>
+        <div style="margin-top:22px;background:var(--teal-light);padding:20px;border-radius:12px">
+          <strong>Safety First:</strong> Every nanny is Aadhaar-verified, police-checked, and trained in child first-aid before placement.
+        </div>
+        <div style="margin-top:18px">
+          <a href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%27d%20like%20to%20book%20a%20nanny." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+
+      <form id="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div id="form-fields">
+          <label for="name">Parent's Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g., Ananya Rao" required />
+
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" pattern="[0-9+\s]{10,15}" required />
+
+          <label for="city">City</label>
+          <select id="city" name="city" required>
+            <option value="">Select your city</option>
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Pune</option>
+            <option>Delhi NCR</option>
+            <option>Other</option>
+          </select>
+
+          <label for="plan">Plan Interested In</label>
+          <select id="plan" name="plan">
+            <option value="">Select a plan (optional)</option>
+            <option>Live-In Nanny — Family (6 months)</option>
+            <option>Live-In Nanny — Forever (12 months)</option>
+            <option>Day Nanny — Hello (1 month)</option>
+            <option>Day Nanny — Together (3 months)</option>
+            <option>Day Nanny — Family (6 months)</option>
+            <option>Day Nanny — Forever (12 months)</option>
+            <option>Japa Care — Comfort (3 months)</option>
+            <option>Japa Care — Complete (6 months)</option>
+            <option>Flexi Care</option>
+          </select>
+
+          <label for="message">Anything else? (optional)</label>
+          <textarea id="message" name="message" placeholder="Child's age, preferred hours, etc."></textarea>
+
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" />
+
+          <button type="submit" class="btn">Request a Callback</button>
+        </div>
+
+        <div class="form-success" id="form-success">
+          <h3>Thank you — we've received your request</h3>
+          <p>Our care team will call you within 24 hours. If it's urgent, message us on WhatsApp and we'll respond right away.</p>
+          <a href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%20just%20submitted%20a%20booking%20request." class="btn btn-wa" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <h4>TinyToes</h4>
+        <p>Always by your side. Verified, trained nanny care for every stage of life — from newborn Japa care to flexi childcare.</p>
+        <p style="margin-top:12px;font-size:.82rem;color:#a8c9cd">TinyToes Care Services Pvt. Ltd.<br>CIN: U74999KA2024PTC123456<br>GSTIN: 29ABCDE1234F1Z5</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#pricing">Live-In Nanny</a>
+        <a href="#pricing">Day Nanny</a>
+        <a href="#pricing">Japa Care</a>
+        <a href="#pricing">Flexi Care</a>
+        <a href="#services">Elderly Care (soon)</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#founder">Our Story</a>
+        <a href="#why">Why TinyToes</a>
+        <a href="#scope">Scope of Work</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+919876543210">+91 98765 43210</a>
+        <a href="mailto:care@tinytoes.in">care@tinytoes.in</a>
+        <p style="margin-top:6px;font-size:.88rem">Koramangala<br>Bengaluru 560034</p>
+        <p style="margin-top:10px;font-size:.85rem">Mon – Sun · 8 AM – 8 PM</p>
+      </div>
+    </div>
+    <div class="fbottom">
+      © 2026 TinyToes Care Services Pvt. Ltd. All rights reserved. Made with ❤️ in Bengaluru.
+      <div class="legal">All nannies are Aadhaar-verified, police-checked and trained before placement. TinyToes acts as a matching and verification platform; nanny salary is paid directly by the family.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.4 2 7.7L.4 31.6l8.1-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.5c-2.4 0-4.6-.6-6.6-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5c-1.3-2-2-4.4-2-6.9C3.1 8.9 8.9 3.1 16 3.1S28.9 8.9 28.9 16 23.1 28.9 16 28.9zm7.2-9.6c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 4 1.7 4 1.1 4.7 1 .7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.4z"/></svg>
+</a>
+
+<script>
+// Tabs (pricing + scope)
+document.querySelectorAll('.tabs .tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    var group=b.closest('section');
+    group.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));
+    group.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab || b.dataset.scope).classList.add('active');
+  });
+});
+
+// Choose plan -> prefill form and scroll
+document.querySelectorAll('.choose').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sel=document.getElementById('plan');
+    Array.from(sel.options).forEach(function(o){ if(o.value===b.dataset.plan) sel.value=b.dataset.plan; });
+    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Form submit - show success state
+document.getElementById('booking-form').addEventListener('submit', function(e){
+  if(this.action.indexOf('YOUR_FORM_ID') > -1){
+    e.preventDefault();
+    document.getElementById('form-fields').style.display='none';
+    document.getElementById('form-success').style.display='block';
+    return;
+  }
+  e.preventDefault();
+  var form=this;
+  fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){
+        document.getElementById('form-fields').style.display='none';
+        document.getElementById('form-success').style.display='block';
+      } else { alert('Something went wrong. Please WhatsApp us instead.'); }
+    })
+    .catch(function(){ alert('Network error. Please WhatsApp us instead.'); });
+});
+</script>
+
+</body>
+</html>
