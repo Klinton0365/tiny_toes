@@ -14,14 +14,15 @@
       content="Verified, trained nannies for every stage of life."
     />
     <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}" />
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('favicon.png') }}" />
+    <link rel="alternate icon" href="{{ asset('favicon.ico') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
       * {
         margin: 0;
@@ -172,11 +173,6 @@
         overflow: hidden;
         background: #fffaf5;
       }
-      .hero-map {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-      }
       .hero-grid {
         position: relative;
         z-index: 3;
@@ -186,16 +182,6 @@
         position: relative;
         z-index: 20;
       }
-      .map-stage {
-        position: relative;
-        z-index: 5;
-        height: 520px;
-        pointer-events: none;
-      }
-      .nanny-card,
-      .nanny-cluster,
-      .nearby-card { pointer-events: auto; }
-
       .testimonials {
         position: relative;
         height: 290px;
@@ -214,28 +200,13 @@
         z-index: 1;
       }
 
-      /* MAP HERO */
+      /* HERO */
       .hero {
         position: relative;
         min-height: 520px;
         padding: 0;
         overflow: hidden;
         background: #fffaf5;
-      }
-      .hero-map {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-      }
-      .hero-map::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 400;
-        pointer-events: none;
-        background:
-          linear-gradient(90deg, rgba(255,250,245,.98) 0%, rgba(255,250,245,.82) 25%, rgba(255,250,245,.12) 48%, rgba(255,250,245,0) 68%),
-          linear-gradient(0deg, rgba(255,250,245,.18), rgba(255,250,245,0) 35%);
       }
       .hero-grid {
         position: relative;
@@ -306,144 +277,6 @@
         color: #43536d;
       }
       .badge::before { color: #582888; }
-
-      .map-stage { height: 520px; position: relative; pointer-events: none; }
-      .leaflet-container {
-        background: #eef0ef;
-        font-family: "Nunito", sans-serif;
-      }
-      .leaflet-tile-pane {
-        filter: grayscale(100%) sepia(8%) saturate(70%) brightness(1.04);
-        opacity: .82;
-      }
-      .leaflet-control-attribution { display: none; }
-      .leaflet-control-zoom {
-        border: 0 !important;
-        box-shadow: none !important;
-        position: absolute;
-        right: 28px;
-        bottom: 90px;
-        left: auto !important;
-        top: auto !important;
-      }
-      .leaflet-control-zoom a {
-        width: 44px !important;
-        height: 44px !important;
-        line-height: 42px !important;
-        border: 1px solid #eee !important;
-        border-radius: 50% !important;
-        color: #43536d !important;
-        font-size: 22px !important;
-        margin: 0 0 8px;
-        box-shadow: 0 5px 16px rgba(31,48,73,.12);
-      }
-      .leaflet-control-zoom a:last-child { margin-bottom: 0; }
-      .nanny-marker {
-        width: 64px !important;
-        height: 64px !important;
-        border: 5px solid #fff;
-        border-radius: 50%;
-        background: #f1bfd1;
-        box-shadow: 0 8px 22px rgba(48,55,95,.22);
-        overflow: hidden;
-        cursor: pointer;
-        transition: transform .2s, box-shadow .2s;
-      }
-      .nanny-marker:hover, .nanny-marker.active {
-        transform: scale(1.12);
-        box-shadow: 0 10px 26px rgba(88,40,136,.28);
-      }
-      .nanny-marker img { width: 100%; height: 100%; object-fit: cover; }
-
-      .nanny-card {
-        position: absolute;
-        z-index: 500;
-        right: 24%;
-        top: 18%;
-        width: 225px;
-        background: rgba(255,255,255,.97);
-        border: 1px solid rgba(88,40,136,.08);
-        border-radius: 24px;
-        padding: 12px;
-        box-shadow: 0 18px 45px rgba(51,61,89,.18);
-        pointer-events: auto;
-        transition: opacity .2s, transform .2s;
-      }
-      .nanny-card.hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
-      .nanny-photo {
-        width: 100%;
-        height: 145px;
-        border-radius: 18px;
-        object-fit: cover;
-        background: #edc9d8;
-      }
-      .nanny-card-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px 4px; }
-      .nanny-card h3 { font-size: 1.08rem; margin: 0; }
-      .nanny-card .age { color: #f85880; font-size: .83rem; }
-      .heart-btn { width: 32px; height: 32px; border: 1px solid #f2cfda; border-radius: 50%; background: #fff; color: #d95b7d; cursor: pointer; }
-      .heart-btn.liked { background: #f85880; color: #fff; }
-      .nanny-meta { list-style: none; padding: 5px 4px 8px; margin: 0; }
-      .nanny-meta li { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: #667078; margin: 5px 0; }
-      .nanny-meta li b { color: #b64a67; }
-      .nanny-card .profile-btn {
-        display: block;
-        width: 100%;
-        border: 0;
-        border-radius: 999px;
-        padding: 10px;
-        background: #19295e;
-        color: #fff;
-        font-weight: 700;
-        text-align: center;
-        cursor: pointer;
-      }
-      .nanny-cluster {
-        position: absolute;
-        z-index: 499;
-        right: 5%;
-        top: 37%;
-        display: flex;
-        align-items: flex-end;
-        gap: 12px;
-        pointer-events: auto;
-      }
-      .mini-nanny {
-        width: 86px;
-        background: #fff;
-        border: 1px solid rgba(88,40,136,.08);
-        border-radius: 18px;
-        padding: 8px;
-        box-shadow: 0 12px 28px rgba(51,61,89,.14);
-        cursor: pointer;
-        transition: transform .2s;
-      }
-      .mini-nanny:hover { transform: translateY(-5px); }
-      .mini-nanny img { width: 100%; height: 84px; border-radius: 12px; object-fit: cover; background: #e8dbea; }
-      .mini-nanny strong { display: block; font-size: .73rem; color: #30364c; margin-top: 6px; line-height: 1.25; }
-      .mini-nanny small { color: #67906f; font-size: .67rem; }
-
-      .nearby-card {
-        position: absolute;
-        z-index: 501;
-        left: 3%;
-        bottom: 45px;
-        width: 330px;
-        background: rgba(255,255,255,.96);
-        border: 1px solid rgba(88,40,136,.08);
-        border-radius: 20px;
-        padding: 16px 18px;
-        box-shadow: 0 12px 28px rgba(51,61,89,.13);
-        pointer-events: auto;
-      }
-      .nearby-card .online { color: #1a9b62; font-weight: 800; font-size: .82rem; }
-      .nearby-card .online::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #32b67a; }
-      .nearby-card p { font-size: .75rem; color: #8190a0; margin: 5px 0 10px; }
-      .nearby-bottom { display: flex; align-items: center; justify-content: space-between; }
-      .avatar-stack { display: flex; align-items: center; }
-      .avatar-stack img, .avatar-stack span { width: 38px; height: 38px; border: 3px solid #fff; border-radius: 50%; margin-left: -7px; object-fit: cover; }
-      .avatar-stack img:first-child { margin-left: 0; }
-      .avatar-stack span { display: grid; place-items: center; background: #ede7f3; color: #582888; font-weight: 800; font-size: .68rem; }
-      .nearby-link { border: 0; background: none; color: #19295e; font-weight: 800; cursor: pointer; }
 
       /* SERVICES */
       .services {
@@ -1389,18 +1222,13 @@
         .hero { min-height: 680px; }
         .hero-grid { min-height: 680px; grid-template-columns: 1fr; align-content: start; }
         .hero-copy { max-width: 620px; width: 100%; padding: 40px 0 20px; }
-        .map-stage { position: absolute; right: 0; bottom: 0; width: 58%; height: 390px; }
-        .nanny-card { right: 4%; top: 8%; }
-        .nanny-cluster { display: none; }
         .services .container, .plans .container, .scope .container,
         .why .container, .contact .container, .faq-section .container,
-        .process-section .container, .founder .container, .testimonials .trust-content,
         .final-cta .container, footer .container { width: 90%; }
         .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .scard, .scard:nth-child(4), .scard:nth-child(5) { grid-column: span 1; }
         .scope-grid, .compare, .contact-grid { grid-template-columns: 1fr; }
-        .founder-grid { grid-template-columns: 300px 1fr; gap: 28px; }
         .faq-grid { grid-template-columns: 260px 1fr; }
         .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
@@ -1419,11 +1247,6 @@
         .hero-cta .btn, .hero-cta .btn-wa { width: 100%; min-width: 0; }
         .badges { gap: 6px; }
         .badge { font-size: .68rem; }
-        .map-stage { width: 100%; height: 390px; }
-        .nanny-card { width: 190px; right: 10px; top: 10px; }
-        .nanny-photo { height: 112px; }
-        .nearby-card { left: 10px; right: 10px; bottom: 12px; width: auto; }
-        .leaflet-control-zoom { right: 10px !important; bottom: 170px !important; }
 
         .section-title { font-size: 1.85rem !important; }
         .section-sub { margin-bottom: 30px; }
@@ -1438,13 +1261,9 @@
         .flexi-actions { width: 100%; }
 
         .scope-grid, .compare, .contact-grid,
-        .founder-grid, .faq-grid { grid-template-columns: 1fr; }
         .scope .slist { padding: 20px 16px; }
         .scope-grid { gap: 16px; }
         .scope-note { grid-template-columns: 34px 1fr; }
-        .founder-grid { gap: 24px; }
-        .founder-img { width: min(320px, 90%); min-height: 390px; margin: 0 auto; }
-        .founder-img img { height: 390px; }
 
         .trust-grid { width: 94%; grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
         .trust-content .section-title { font-size: 1.55rem; margin-bottom: 20px; }
@@ -1471,7 +1290,6 @@
 
       @media (max-width: 380px) {
         .hero h1 { font-size: 2.2rem; }
-        .nanny-card { width: 176px; }
         .process-grid { grid-template-columns: 1fr; }
         .process-step { min-height: 120px; }
         .trust-grid { width: 100%; }
@@ -1598,25 +1416,6 @@
       .why .citem h4 { margin-bottom: 3px; }
       .why .citem p { line-height: 1.55; }
 
-      .founder { background: linear-gradient(135deg, #fff 0%, #f8f4fb 100%); }
-      .founder .founder-grid { align-items: center; gap: clamp(36px, 7vw, 88px); }
-      .founder .founder-img {
-        position: relative;
-        overflow: hidden;
-        min-height: 440px;
-        border: 8px solid #fff;
-        border-radius: 170px 170px 28px 28px;
-        background: #eee5f2;
-        box-shadow: var(--shadow-lg);
-      }
-      .founder .founder-img img { width: 100%; height: 440px; object-fit: cover; }
-      .founder .founder-grid > div:last-child { max-width: 620px; }
-      .founder h2 { margin-bottom: 8px; font-size: clamp(2rem, 4vw, 2.65rem); letter-spacing: -.04em; }
-      .founder .lead { margin-bottom: 20px; color: #b64a67; font-size: 1.08rem; font-weight: 700; }
-      .founder .founder-grid > div:last-child > p:not(.lead) { margin-bottom: 14px; line-height: 1.8; }
-      .founder .sig { margin-top: 24px; padding-left: 16px; border-left: 3px solid var(--peach); }
-      .founder .sig span { font-family: "Quicksand", sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--teal-dark); }
-
       .testimonials { height: auto; min-height: 290px; padding: 0; background: #fff; }
       .testimonials .trust-band {
         position: relative;
@@ -1690,19 +1489,15 @@
 
       @media (max-width: 900px) {
         .scope .scope-grid, .why .compare, .contact .contact-grid { grid-template-columns: 1fr; }
-        .founder .founder-grid { grid-template-columns: minmax(220px, 300px) 1fr; gap: 30px; }
         .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
       }
       @media (max-width: 700px) {
-        .scope, .why, .founder, .contact { padding: 56px 0; }
+        .scope, .why, .contact { padding: 56px 0; }
         .scope .panel { padding: 18px 14px; }
         .scope .tabs { width: 100%; justify-content: flex-start; overflow-x: auto; }
         .scope .tab { flex: 0 0 auto; }
         .scope .slist { padding: 20px 16px; }
         .why .ccol { padding: 22px 18px; }
-        .founder .founder-grid { grid-template-columns: 1fr; gap: 28px; }
-        .founder .founder-img { width: min(320px, 90%); min-height: 360px; margin: 0 auto; }
-        .founder .founder-img img { height: 360px; }
         .testimonials { min-height: 290px; }
         .testimonials .trust-band { min-height: 290px; padding: 34px 5%; }
         .trust-content .section-title { font-size: 1.55rem !important; margin-bottom: 20px; }
@@ -1711,6 +1506,551 @@
         .contact .contact-grid { grid-template-columns: 1fr; }
         .contact .cinfo, .contact #contact-form { padding: 22px 18px; }
         .contact #contact-form .btn { width: 100%; }
+      }
+
+      /* TinyToes visual refresh */
+      :root {
+        --ink: #302047;
+        --muted: #766d80;
+        --lavender: #f4eff9;
+        --lavender-deep: #e8dcf2;
+        --coral: #f17883;
+        --cream: #fffaf2;
+        --line: rgba(79, 45, 109, .11);
+        --shadow-card: 0 18px 48px rgba(55, 31, 78, .09);
+        --shadow-hover: 0 25px 58px rgba(55, 31, 78, .16);
+      }
+      html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+      body { background: #fffdf9; color: var(--ink); }
+      section { position: relative; scroll-margin-top: 88px; }
+      .container { width: min(90%, 1180px); }
+      .section-title {
+        color: var(--ink);
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        letter-spacing: -.055em;
+        line-height: 1.1;
+      }
+      .section-sub { color: var(--muted); font-size: 1.03rem; line-height: 1.75; }
+      .btn {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f17883, #e95f7b);
+        box-shadow: 0 9px 22px rgba(233, 95, 123, .22);
+        transition: transform .24s ease, box-shadow .24s ease, background .24s ease;
+      }
+      .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(233, 95, 123, .3); }
+      .btn:active { transform: translateY(-1px) scale(.99); }
+      :focus-visible { outline: 3px solid #b58bd1; outline-offset: 4px; }
+
+      header {
+        background: rgba(255, 253, 249, .88);
+        border-bottom: 1px solid rgba(79, 45, 109, .07);
+        box-shadow: 0 5px 24px rgba(55, 31, 78, .05);
+        backdrop-filter: blur(18px);
+      }
+      .nav { min-height: 82px; padding: 8px 0; }
+      .logo img { height: 62px; }
+      .nav-links { align-items: center; gap: 5px; font-size: .88rem; }
+      .nav-links a {
+        padding: 10px 13px;
+        border-radius: 999px;
+        color: #554665;
+        transition: color .2s ease, background .2s ease, transform .2s ease;
+      }
+      .nav-links a:hover { color: #582888; background: var(--lavender); transform: translateY(-1px); }
+      .nav-links a:last-child { background: #582888; color: white; box-shadow: 0 6px 16px rgba(88,40,136,.18); }
+      .nav-links a:last-child:hover { background: #432064; color: white; }
+
+      .hero {
+        min-height: 650px;
+        overflow: clip;
+        background:
+          radial-gradient(ellipse at 82% 18%, rgba(207, 182, 229, .32), transparent 32%),
+          radial-gradient(ellipse at 15% 88%, rgba(255, 205, 183, .24), transparent 30%),
+          linear-gradient(135deg, #fffaf2, #fbf6fc 62%, #f8f2fb);
+      }
+      .hero::before, .hero::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        border-radius: 50%;
+      }
+      .hero::before {
+        width: 250px; height: 250px; top: -110px; left: 46%;
+        border: 1px solid rgba(120, 76, 153, .12);
+        box-shadow: 0 0 0 22px rgba(255,255,255,.14), 0 0 0 52px rgba(120,76,153,.035);
+        animation: orbit-drift 16s ease-in-out infinite alternate;
+      }
+      .hero::after {
+        width: 12px; height: 12px; top: 25%; left: 48%;
+        background: #f1bd72; box-shadow: 0 0 0 8px rgba(241,189,114,.16);
+        animation: gentle-pulse 3.6s ease-in-out infinite;
+      }
+      .hero-grid { min-height: 650px; grid-template-columns: minmax(390px, .88fr) 1.12fr; }
+      .hero-copy { padding: 56px 22px 56px 0; }
+      .hero .tagline {
+        display: inline-flex; align-items: center; gap: 9px;
+        padding: 8px 13px; margin-bottom: 19px;
+        border: 1px solid rgba(88,40,136,.12); border-radius: 999px;
+        background: rgba(255,255,255,.72); color: #774d95;
+        font-size: .72rem; letter-spacing: 1.7px;
+      }
+      .hero .tagline::before { content: "✦"; color: #f0ad68; font-size: .9rem; }
+      .hero h1 {
+        color: var(--ink); font-size: clamp(3.25rem, 5.2vw, 5.6rem);
+        line-height: .99; letter-spacing: -.065em;
+        text-wrap: balance;
+      }
+      .hero h1 span { position: relative; z-index: 0; color: #a45e83; white-space: nowrap; }
+      .hero h1 span::after {
+        content: ""; position: absolute; z-index: -1; left: -2%; right: -2%; bottom: .03em;
+        height: .2em; border-radius: 50%; background: rgba(244,177,127,.42); transform: rotate(-2deg);
+      }
+      .hero p { color: #70677c; font-size: 1.08rem; line-height: 1.75; }
+      .hero-cta { align-items: center; gap: 14px; margin: 28px 0 22px; }
+      .hero-cta .btn { min-width: 158px; background: #582888; box-shadow: 0 10px 25px rgba(88,40,136,.22); }
+      .hero-cta .btn:hover { background: #432064; }
+      .hero-cta .btn-wa { min-width: 208px; border: 1px solid rgba(31,153,94,.3); background: rgba(255,255,255,.8); color: #168d56; box-shadow: none; }
+      .hero-cta .btn-wa:hover { background: #eaf8f0; }
+      .badge { padding: 8px 12px; border: 1px solid rgba(88,40,136,.08); background: rgba(255,255,255,.77); color: #5e526b; }
+      .badge::before { content: "✓"; margin-right: 6px; color: #549b76; font-weight: 800; }
+
+      .services {
+        padding: 104px 0;
+        background: radial-gradient(ellipse at 50% 0, rgba(233,220,243,.55), transparent 45%), #fffdf9;
+      }
+      .services .section-title, .plans > .container > .section-title { color: var(--ink); }
+      .services .section-title::after, .plans > .container > .section-title::after {
+        width: 72px; height: 5px; border-radius: 999px;
+        background: linear-gradient(90deg, #9d72bb, #f17883, #f3bd76);
+      }
+      .services .section-sub { margin-bottom: 46px; }
+      .sgrid { gap: 24px; }
+      .scard {
+        position: relative; border-color: rgba(85,50,111,.08); border-radius: 26px;
+        background: #fff; box-shadow: 0 12px 38px rgba(55,31,78,.075);
+        transition: transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s ease, border-color .38s ease;
+      }
+      .scard:hover { transform: translateY(-9px); border-color: rgba(160,112,190,.3); box-shadow: var(--shadow-hover); }
+      .sfig { height: 225px; background: var(--lavender); }
+      .sfig img { transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .5s ease; }
+      .scard:hover .sfig img { transform: scale(1.07); filter: saturate(1.08); }
+      .sbody { padding: 24px; }
+      .scard h3 { color: var(--ink); font-size: 1.35rem; }
+      .scard > p, .sbody > p { color: var(--muted); line-height: 1.65; }
+      .sfee { border-color: rgba(141,102,170,.1); background: linear-gradient(135deg, #faf6fd, #fff8f4); }
+      .sfee strong { color: #6b408d; }
+      .scard .btn { margin-top: auto; padding: 12px; border: 1px solid rgba(88,40,136,.18); color: #582888; }
+      .scard .btn:hover { color: #fff; }
+      .soon { background: linear-gradient(145deg, #fbf8fd, #f5f0fa); }
+
+      .plans { padding: 100px 0; background: linear-gradient(180deg, #fbf7fd, #fffaf3 88%); }
+      .plans .section-sub { margin-bottom: 20px; }
+      .cost-explainer { border-color: var(--line); border-radius: 22px; box-shadow: 0 12px 32px rgba(55,31,78,.065); }
+      .cost-plus { background: #f17883; box-shadow: 0 5px 12px rgba(241,120,131,.25); }
+      .plans .tabs {
+        border-color: rgba(88,40,136,.12); background: rgba(255,255,255,.76);
+        box-shadow: 0 8px 26px rgba(55,31,78,.07); backdrop-filter: blur(12px);
+      }
+      .plans .tab { transition: color .2s ease, background .25s ease, box-shadow .25s ease, transform .25s ease; }
+      .plans .tab.active { background: #582888; box-shadow: 0 8px 18px rgba(88,40,136,.2); }
+      .plans .tab:hover { transform: translateY(-1px); }
+      .pcard { border-radius: 26px; box-shadow: 0 14px 38px rgba(55,31,78,.08); transition: transform .32s ease, box-shadow .32s ease; }
+      .pcard:hover { transform: translateY(-7px); box-shadow: var(--shadow-hover); }
+      .pcard.featured { border-color: #e57b91; background: linear-gradient(160deg, #fff, #fff6f7); }
+      .pcard .btn { background: linear-gradient(135deg, #582888, #74439a); }
+      .pcard .btn:hover { background: #432064; }
+      .pcard.featured .btn { background: linear-gradient(135deg, #f17883, #e95f7b); }
+      .pname { color: #754899; }
+      .pprice { color: var(--ink); }
+      .pvalid { color: #8a7d91; }
+      .calc-example { border-radius: 22px; background: linear-gradient(120deg, #432064, #65408a); box-shadow: 0 18px 38px rgba(67,32,100,.18); }
+      .calc-example .total { background: rgba(255,255,255,.16); }
+      .flexi { border-radius: 28px; box-shadow: var(--shadow-card); }
+
+      .scope {
+        padding: 100px 0;
+        background: linear-gradient(180deg, rgba(250, 248, 241, .94), rgba(246, 249, 242, .96)),
+          url('{{ asset('images/page/indian-caregiver-baby.jpg') }}') center / cover;
+      }
+      .scope .section-title::after, .why .section-title::after, .contact .section-title::after {
+        content: ""; display: block; width: 64px; height: 5px; margin: 14px auto 0;
+        border-radius: 999px; background: linear-gradient(90deg, #9d72bb, #f17883);
+      }
+      .scope .panel { border-radius: 28px; border-color: rgba(88,40,136,.1); background: rgba(255,255,255,.72); }
+      .scope .panel-head { border: 0; border-radius: 20px; background: linear-gradient(110deg, #f5effa, #fff8f3); }
+      .scope .slist { border-radius: 22px; box-shadow: 0 12px 30px rgba(55,31,78,.055); transition: transform .28s ease, box-shadow .28s ease; }
+      .scope .slist:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(55,31,78,.1); }
+      .scope .slist.inc { border-top: 4px solid #76b995; }
+      .scope .slist.exc { border-top: 4px solid #e4a1a7; }
+      .scope .scope-note { border-color: rgba(88,40,136,.1); background: linear-gradient(120deg, #f4eff9, #fff8f2); }
+
+      .why { padding: 116px 0; background: linear-gradient(120deg, #f1f6ed, #fff8f0 72%, #fbf6eb); }
+      .why-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(44px, 7vw, 96px); }
+      .why-visual { position: relative; min-width: 0; padding: 0 18px 28px 0; }
+      .why-visual::before { content: ""; position: absolute; z-index: 0; inset: 28px -2px 0 28px; border-radius: 230px 230px 32px 32px; background: #dce8d8; transform: rotate(3deg); }
+      .why-visual > img { position: relative; z-index: 1; width: 100%; height: 610px; object-fit: cover; border: 8px solid rgba(255,255,255,.86); border-radius: 230px 230px 32px 32px; box-shadow: 0 30px 70px rgba(54,74,51,.2); }
+      .why-photo-caption { position: absolute; z-index: 2; left: 28px; bottom: 58px; display: grid; gap: 4px; max-width: 280px; padding: 15px 18px; border: 1px solid rgba(255,255,255,.72); border-radius: 16px; background: rgba(255,255,255,.87); color: #52634d; box-shadow: 0 12px 30px rgba(41,57,39,.12); backdrop-filter: blur(12px); }
+      .why-photo-caption span { color: #77866e; font-size: .7rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+      .why-photo-caption strong { color: #364b37; font: 700 1rem "Quicksand", sans-serif; }
+      .why-rating-card { position: absolute; z-index: 3; right: 0; bottom: 0; display: grid; min-width: 150px; padding: 15px 18px; border: 1px solid rgba(255,255,255,.8); border-radius: 18px; background: #fff; box-shadow: 0 18px 42px rgba(55,52,38,.15); text-align: center; }
+      .why-rating-stars { color: #e5a847; font-size: .88rem; letter-spacing: 2px; }
+      .why-rating-card strong { color: #344a3a; font: 800 1.8rem "Quicksand", sans-serif; line-height: 1.15; }
+      .why-rating-card strong small { color: #8a9484; font-size: .85rem; }
+      .why-rating-card > span:last-child { color: #7a8475; font-size: .76rem; }
+      .why-copy { min-width: 0; }
+      .why-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 17px; color: #718363; font-size: .72rem; font-weight: 800; letter-spacing: 2px; }
+      .why-kicker span { white-space: nowrap; }
+      .why-kicker i { display: block; width: 48px; height: 1px; background: #c9a567; }
+      .why-copy h2 { margin: 0 0 16px; color: #263d31; font: 700 clamp(2.25rem, 4.2vw, 3.65rem)/1.06 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+      .why-copy h2 em { color: #b36f67; font-weight: 500; }
+      .why-intro { max-width: 550px; margin-bottom: 26px; color: #697569; font-size: 1rem; line-height: 1.75; }
+      .why-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .why-feature { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 15px 13px; border: 1px solid rgba(84,105,75,.1); border-radius: 17px; background: rgba(255,255,255,.75); transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+      .why-feature:hover { transform: translateY(-3px); background: #fff; box-shadow: 0 12px 28px rgba(54,74,51,.1); }
+      .why-feature-icon { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: #e6efe1; color: #55734e; font-size: 1.15rem; font-weight: 800; }
+      .why-feature:nth-child(2) .why-feature-icon { background: #faeadb; color: #b7793e; }
+      .why-feature:nth-child(3) .why-feature-icon { background: #e4edf2; color: #557e91; }
+      .why-feature:nth-child(4) .why-feature-icon { background: #f7e5e5; color: #bb7277; }
+      .why-feature h3 { margin: 0 0 4px; color: #354b3a; font: 700 .93rem "Quicksand", sans-serif; }
+      .why-feature p { margin: 0; color: #788174; font-size: .78rem; line-height: 1.5; }
+      .why-link { display: inline-flex; align-items: center; gap: 18px; margin-top: 25px; color: #582888; font-weight: 800; }
+      .why-link span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #582888; color: white; transition: transform .2s ease; }
+      .why-link:hover span { transform: translateX(4px); }
+
+      .testimonials { min-height: 0; padding: 42px 0; background: #fffdf9; }
+      .testimonials .trust-band {
+        min-height: 310px; padding: 52px 5%; border-radius: 0;
+        background: radial-gradient(circle at 12% 15%, rgba(255,255,255,.12), transparent 23%),
+          radial-gradient(circle at 88% 90%, rgba(240,184,138,.18), transparent 28%),
+          linear-gradient(120deg, #3b1d57, #5e347e 57%, #77468e);
+      }
+      .trust-content .section-title { font-size: clamp(2rem, 4vw, 2.7rem); }
+      .trust-stat {
+        position: relative; padding: 20px 12px; border-right: 1px solid rgba(255,255,255,.15);
+        transition: transform .3s ease;
+      }
+      .trust-stat:last-child { border: 0; }
+      .trust-stat:hover { transform: translateY(-5px); }
+      .trust-icon { color: #f4c77f; font-size: 1.7rem; }
+      .trust-number { font-size: clamp(1.9rem, 3vw, 2.5rem); letter-spacing: -.04em; }
+      .trust-label { font-size: .84rem; letter-spacing: .02em; }
+
+      .contact {
+        padding: 100px 0;
+        background: linear-gradient(120deg, rgba(255, 249, 242, .95), rgba(246, 243, 249, .94)),
+          url('{{ asset('images/page/indian-mother-newborn.jpg') }}') center / cover;
+      }
+      .contact .cinfo, .contact #contact-form { border-color: rgba(88,40,136,.09); border-radius: 26px; box-shadow: 0 18px 48px rgba(55,31,78,.085); }
+      .contact .cinfo { background: linear-gradient(145deg, #fff, #fffaf5); }
+      .contact .cinfo .ic { border-radius: 15px; background: #f1e8f7; }
+      .contact #contact-form { border-top: 4px solid #a279bc; }
+      .contact #contact-form input:not([type="hidden"]), .contact #contact-form textarea { border-color: rgba(88,40,136,.15); border-radius: 13px; background: #fffefa; }
+      .contact #contact-form .btn { justify-self: stretch; }
+
+      .process-section {
+        padding: 94px 0;
+        background: linear-gradient(rgba(255, 253, 249, .92), rgba(255, 250, 243, .95)),
+          url('{{ asset('images/page/indian-nanny-toddler.jpg') }}') center / cover;
+      }
+      .process-card { border: 1px solid rgba(88,40,136,.1); border-radius: 34px; background: linear-gradient(145deg, #fff, #fbf7fc); box-shadow: var(--shadow-card); }
+      .process-eyebrow, .brighter-copy .eyebrow { color: #a45e83; }
+      .process-card h2, .brighter-copy h2 { color: var(--ink); letter-spacing: -.045em; }
+      .process-step { border-color: rgba(88,40,136,.09); border-radius: 20px; background: linear-gradient(150deg, #fff, #faf6fb); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+      .process-step:hover { transform: translateY(-5px); border-color: rgba(151,108,179,.34); box-shadow: 0 15px 32px rgba(55,31,78,.1); }
+      .step-icon { border-radius: 13px; background: #f0e8f6; color: #714592; }
+      .step-number { color: #d17487; }
+      .brighter-banner { margin-top: 62px; border: 1px solid rgba(231,177,146,.28); box-shadow: 0 18px 42px rgba(94,57,75,.08); }
+      .brighter-art { border-radius: 120px 120px 24px 24px; background: radial-gradient(circle at 50% 28%, #fff8d9, transparent 36%), linear-gradient(145deg, #f7d5d7, #e5d9f0); animation: gentle-float 5s ease-in-out infinite; }
+
+      .faq-section {
+        padding: 100px 0;
+        background: linear-gradient(115deg, rgba(246, 248, 244, .95), rgba(255, 253, 249, .93)),
+          url('{{ asset('images/page/indian-postnatal-care.jpg') }}') center / cover;
+      }
+      .faq-heading h2 { color: var(--ink); font-size: clamp(2rem, 3.3vw, 2.55rem); letter-spacing: -.05em; }
+      .faq-item { border-color: rgba(88,40,136,.1); border-radius: 17px; box-shadow: 0 8px 22px rgba(55,31,78,.045); transition: transform .24s ease, box-shadow .24s ease; }
+      .faq-item:hover { transform: translateX(3px); box-shadow: 0 12px 28px rgba(55,31,78,.085); }
+      .faq-item.open { border-color: rgba(130,89,161,.22); background: #fff; }
+      .faq-question { color: #39284b; }
+      .faq-dot { background: #a47abb; box-shadow: 0 0 0 4px #f2ebf7; }
+      .faq-toggle { background: #f4eff8; color: #754899; }
+
+      .final-cta { padding: 35px 0 88px; background: #fffdf9; }
+      .final-cta-card {
+        position: relative; isolation: isolate; overflow: hidden; min-height: 300px;
+        padding: 44px 24px; border: 1px solid rgba(255,255,255,.14); border-radius: 34px;
+        background: radial-gradient(circle at 16% 85%, rgba(241,120,131,.25), transparent 25%),
+          radial-gradient(circle at 88% 18%, rgba(244,199,127,.18), transparent 25%),
+          linear-gradient(120deg, #3c1d58, #582888 72%, #71428b);
+        box-shadow: 0 25px 65px rgba(67,32,100,.2);
+      }
+      .final-cta-card::before { content: ""; position: absolute; z-index: -1; width: 340px; height: 340px; right: -80px; top: -190px; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 64px rgba(255,255,255,.025); }
+      .final-cta-card h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.05em; }
+      .final-cta-card p { color: rgba(255,255,255,.76); }
+      .final-cta-actions .btn { color: #432064; box-shadow: none; }
+      .final-cta-actions .btn-wa { color: #fff; border-color: rgba(255,255,255,.5); }
+
+      footer { padding-top: 72px; background: radial-gradient(circle at 84% 0, rgba(180,137,204,.2), transparent 28%), linear-gradient(135deg, #29183a, #432064 62%, #512c70); }
+      footer .container { width: min(90%, 1180px); }
+      footer h4 { color: #f3cb98; }
+      footer .fbottom { width: min(90%, 1180px); margin: 0 auto; color: rgba(255,255,255,.74); }
+      .footer-social a { transition: transform .22s ease, background .22s ease, border-color .22s ease; }
+      .footer-social a:hover { transform: translateY(-4px); }
+      .wa-float { box-shadow: 0 10px 28px rgba(20,120,65,.26); animation: button-arrive .8s 1s both cubic-bezier(.2,.8,.2,1); }
+      .wa-float:hover { transform: translateY(-4px) scale(1.015); }
+
+      /* Services: editorial feature with a compact care menu */
+      #services.services { position: relative; overflow: hidden; padding: 112px 0; background: linear-gradient(135deg, #f8f5ee 0%, #fffdf9 52%, #f0f5f1 100%); }
+      #services.services::before { content: ""; position: absolute; width: 390px; height: 390px; top: -220px; right: -90px; border: 1px solid rgba(111,145,122,.17); border-radius: 50%; box-shadow: 0 0 0 36px rgba(111,145,122,.035), 0 0 0 78px rgba(111,145,122,.025); pointer-events: none; }
+      #services .container { position: relative; }
+      #services .services-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 38px; }
+      #services .services-heading-copy { max-width: 620px; }
+      #services .services-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; color: #758b72; font-size: .72rem; font-weight: 800; letter-spacing: 2px; }
+      #services .services-eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 9px; background: #d49473; }
+      #services .section-title { display: block; margin: 0 0 10px; color: #263b32; font: 700 clamp(2.4rem, 5vw, 4.2rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.055em; text-align: left; }
+      #services .section-title::before { content: none; }
+      #services .section-title::after { display: none; }
+      #services .section-sub { max-width: 560px; margin: 0; color: #747b70; font-size: 1rem; line-height: 1.7; text-align: left; }
+      #services .services-note { display: flex; align-items: center; gap: 12px; max-width: 225px; padding: 14px 17px; border: 1px solid rgba(99,127,98,.14); border-radius: 18px; background: rgba(255,255,255,.72); color: #647662; font-size: .78rem; line-height: 1.45; box-shadow: 0 10px 28px rgba(44,60,44,.05); }
+      #services .services-note span { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 12px; background: #e7eee1; color: #597250; font-size: 1rem; }
+      #services .services-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: stretch; gap: 22px; }
+      #services .service-feature { position: relative; display: flex; min-height: 570px; flex-direction: column; justify-content: end; overflow: hidden; border-radius: 30px; background: #d9d5c8; box-shadow: 0 24px 55px rgba(44,54,42,.13); isolation: isolate; }
+      #services .service-feature::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(26,37,30,.03) 20%, rgba(22,34,28,.78) 100%); }
+      #services .service-feature > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+      #services .service-feature:hover > img { transform: scale(1.045); }
+      #services .service-feature-content { padding: 30px; color: white; }
+      #services .service-tag { display: inline-flex; align-items: center; gap: 7px; width: fit-content; margin-bottom: 13px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; background: rgba(255,255,255,.17); color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; backdrop-filter: blur(10px); }
+      #services .service-feature h3 { margin: 0 0 8px; color: #fff; font: 700 clamp(1.9rem, 3vw, 2.7rem)/1.05 Georgia, "Times New Roman", serif; }
+      #services .service-feature p { max-width: 400px; margin: 0 0 20px; color: rgba(255,255,255,.82); line-height: 1.65; }
+      #services .feature-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.27); }
+      #services .feature-price { display: grid; gap: 3px; }
+      #services .feature-price span { color: rgba(255,255,255,.72); font-size: .7rem; }
+      #services .feature-price strong { color: #fff; font-size: 1rem; }
+      #services .feature-link { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; color: #fff; font-size: .82rem; font-weight: 800; }
+      #services .feature-link span { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; transition: transform .2s ease, background .2s ease; }
+      #services .feature-link:hover span { transform: translateX(3px); background: rgba(255,255,255,.18); }
+      #services .service-menu { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+      #services .service-row { display: grid; grid-template-columns: 145px minmax(0, 1fr); align-items: stretch; min-width: 0; overflow: hidden; border: 1px solid rgba(82,105,78,.11); border-radius: 23px; background: rgba(255,255,255,.82); box-shadow: 0 10px 30px rgba(44,60,44,.055); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      #services .service-row:hover { transform: translateY(-3px); border-color: rgba(115,145,110,.3); box-shadow: 0 17px 38px rgba(44,60,44,.1); }
+      #services .service-row > img { width: 145px; height: 100%; min-height: 164px; object-fit: cover; }
+      #services .service-row-copy { display: flex; min-width: 0; flex-direction: column; justify-content: center; padding: 19px 21px; }
+      #services .service-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      #services .service-row h3 { margin: 0; color: #354639; font: 700 1.23rem "Quicksand", sans-serif; }
+      #services .service-row p { margin: 5px 0 12px; color: #777f73; font-size: .84rem; line-height: 1.5; }
+      #services .service-price-list { display: flex; flex-wrap: wrap; gap: 6px 14px; color: #7e8177; font-size: .7rem; }
+      #services .service-price-list strong { color: #688064; font-size: .74rem; }
+      #services .service-row-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: 10px; color: #63805f; font-size: .76rem; font-weight: 800; }
+      #services .service-row-link span { transition: transform .2s ease; }
+      #services .service-row-link:hover span { transform: translateX(4px); }
+      #services .service-coming { display: inline-flex; flex: 0 0 auto; padding: 6px 9px; border-radius: 99px; background: #fbefe0; color: #a76e40; font-size: .62rem; font-weight: 800; letter-spacing: .3px; }
+      #services .elderly-teaser { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: 22px; margin-top: 18px; padding: 14px 20px 14px 14px; border: 1px solid rgba(82,105,78,.1); border-radius: 23px; background: linear-gradient(100deg, #f4eee3, #fff 48%, #f1f5ee); }
+      #services .elderly-teaser img { width: 150px; height: 98px; border-radius: 15px; object-fit: cover; }
+      #services .elderly-teaser h3 { margin: 0 0 4px; color: #435947; font: 700 1.15rem "Quicksand", sans-serif; }
+      #services .elderly-teaser p { margin: 0; color: #7a8075; font-size: .83rem; line-height: 1.5; }
+      #services .elderly-teaser .service-coming { justify-self: end; }
+      @media (max-width: 900px) {
+        #services .services-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 14px; }
+        #services .service-feature { min-height: 555px; }
+        #services .service-feature-content { padding: 23px; }
+        #services .service-row { grid-template-columns: 112px minmax(0, 1fr); }
+        #services .service-row > img { width: 112px; }
+        #services .service-row-copy { padding: 15px; }
+        #services .service-price-list { gap: 4px 9px; }
+      }
+      @media (max-width: 700px) {
+        #services.services { padding: 78px 0; }
+        #services .services-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 26px; }
+        #services .services-note { max-width: none; }
+        #services .services-layout { grid-template-columns: 1fr; }
+        #services .service-feature { min-height: 490px; }
+        #services .service-menu { grid-template-rows: auto; }
+        #services .service-row { grid-template-columns: 108px minmax(0, 1fr); }
+        #services .service-row > img { width: 108px; min-height: 160px; }
+        #services .service-row h3 { font-size: 1.08rem; }
+        #services .service-row-copy { padding: 14px 13px; }
+        #services .service-row p { font-size: .78rem; }
+        #services .elderly-teaser { grid-template-columns: 88px minmax(0, 1fr); gap: 13px; padding: 12px; }
+        #services .elderly-teaser img { width: 88px; height: 82px; }
+        #services .elderly-teaser .service-coming { grid-column: 2; justify-self: start; }
+      }
+      @media (max-width: 380px) {
+        #services .service-row { grid-template-columns: 84px minmax(0, 1fr); }
+        #services .service-row > img { width: 84px; }
+        #services .service-row-copy { padding: 12px 10px; }
+        #services .service-price-list { flex-direction: column; gap: 3px; }
+      }
+
+      @keyframes gentle-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      @keyframes gentle-pulse { 0%, 100% { transform: scale(.9); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
+      @keyframes orbit-drift { from { transform: translate3d(0, 0, 0) rotate(0); } to { transform: translate3d(20px, 14px, 0) rotate(20deg); } }
+      @keyframes card-settle { from { opacity: 0; transform: translateY(18px) rotate(1deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+      @keyframes marker-breathe { 0%, 100% { box-shadow: 0 8px 22px rgba(48,55,95,.2); } 50% { box-shadow: 0 8px 28px rgba(88,40,136,.34); } }
+      @keyframes button-arrive { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      .motion-ready .reveal-on-scroll { opacity: 0; translate: 0 24px; transition: opacity .7s ease var(--reveal-delay, 0ms), translate .7s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms); }
+      .motion-ready .reveal-on-scroll.is-visible { opacity: 1; translate: 0 0; }
+
+      @media (max-width: 900px) {
+        .hero { min-height: 720px; }
+        .hero-grid { min-height: 720px; grid-template-columns: minmax(0, .9fr) 1.1fr; }
+        .hero-copy { padding-right: 14px; }
+        .hero h1 { font-size: clamp(3rem, 6vw, 4.4rem); }
+        .nav-links { gap: 1px; font-size: .8rem; }
+        .nav-links a { padding: 9px 10px; }
+        .trust-stat { padding-inline: 8px; }
+        .why-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 34px; }
+        .why-visual > img { height: 540px; }
+        .why-features { gap: 9px; }
+        .why-feature { gap: 9px; padding: 13px 10px; }
+      }
+      @media (max-width: 700px) {
+        html { scroll-padding-top: 72px; }
+        section { scroll-margin-top: 70px; }
+        .nav { min-height: 68px; }
+        .logo img { height: 52px; }
+        .menu-toggle { display: block; width: 44px; height: 44px; border-radius: 50%; background: #f2ebf7; font-size: 1.45rem; }
+        .nav-links { top: calc(100% + 8px); left: 0; right: 0; padding: 12px; border-color: var(--line); }
+        .nav-links a:last-child { text-align: center; margin-top: 5px; }
+        .hero { min-height: 850px; }
+        .hero-grid { min-height: 850px; grid-template-columns: 1fr; align-content: start; }
+        .hero-copy { padding: 36px 0 18px; }
+        .hero h1 { max-width: 520px; font-size: clamp(2.9rem, 11vw, 4.2rem); }
+        .hero p { font-size: 1rem; }
+        .hero-cta { gap: 10px; }
+        .services, .plans, .scope, .why, .contact, .faq-section { padding: 72px 0; }
+        .sgrid { gap: 18px; }
+        .sfig { height: 205px; }
+        .cost-explainer { gap: 10px; padding: 14px; }
+        .cost-item { gap: 8px; }
+        .cost-item p { line-height: 1.4; }
+        .plans .tabs { max-width: 100%; overflow-x: auto; justify-content: flex-start; }
+        .plans .tab { padding: 11px 15px; }
+        .pcard { padding: 25px 21px 22px; }
+        .scope .panel { padding: 16px 12px; }
+        .scope .panel-head { padding: 19px 16px; }
+        .scope .tabs { max-width: 100%; }
+        .scope .scope-note { padding: 16px; }
+        .why-layout { grid-template-columns: 1fr; gap: 34px; }
+        .why-visual { width: min(100%, 430px); margin: 0 auto; padding-right: 12px; }
+        .why-visual > img { height: min(112vw, 480px); }
+        .why-copy { max-width: 600px; margin: 0 auto; }
+        .why-features { grid-template-columns: 1fr; }
+        .why-photo-caption { left: 20px; bottom: 49px; }
+        .testimonials { padding: 24px 0; }
+        .testimonials .trust-band { min-height: 340px; padding: 35px 5%; }
+        .trust-stat { border-right: 0; padding: 12px 4px; }
+        .trust-icon { font-size: 1.35rem; }
+        .contact-grid { gap: 18px; }
+        .process-section, .final-cta { padding: 70px 0; }
+        .process-card { padding: 26px 18px; border-radius: 26px; }
+        .process-grid { gap: 12px; }
+        .brighter-banner { gap: 22px; }
+        .faq-item:hover { transform: none; }
+        footer .fbottom { width: 90%; }
+      }
+
+      /* Location-free interactive story banner */
+      .hero-story { min-height: 700px; padding: 35px 0; background: radial-gradient(ellipse at 70% 50%, #f3eadc 0, transparent 49%), linear-gradient(110deg, #fffaf1, #f5f2e9 55%, #e9efe7); }
+      .hero-story::before { inset: 8% auto auto -11%; width: 38vw; height: 38vw; border: 1px solid rgba(115,139,108,.12); border-radius: 50%; box-shadow: 0 0 0 35px rgba(115,139,108,.025), 0 0 0 82px rgba(115,139,108,.02); }
+      .hero-story::after { inset: auto -14% -53% auto; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(224,167,126,.19), transparent 70%); }
+      .hero-story .hero-grid { width: min(90%, 1280px); min-height: 620px; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(32px, 6vw, 82px); align-items: center; }
+      .hero-story .hero-copy { grid-column: 1; max-width: 580px; padding: 35px 0; }
+      .hero-story .tagline { margin-bottom: 19px; color: #7a8f70; font-size: .72rem; letter-spacing: 2px; }
+      .hero-story h1 { margin-bottom: 18px; color: #263a30; font: 700 clamp(3rem, 5.3vw, 5.2rem)/1.01 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+      .hero-story h1 span { color: #b8755e; white-space: nowrap; }
+      .hero-story h1 span::after { content: none; }
+      .hero-story .hero-copy > p { margin-bottom: 23px; color: #72786d; font-size: 1rem; line-height: 1.7; }
+      .hero-care-picker { margin: 0 0 12px; }
+      .hero-picker-label { display: block; margin-bottom: 9px; color: #465549; font-size: .76rem; font-weight: 800; }
+      .hero-care-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .hero-care-option { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 43px; padding: 8px 9px; border: 1px solid rgba(83,104,78,.16); border-radius: 13px; background: rgba(255,255,255,.68); color: #65705f; font: 700 .74rem "Nunito", sans-serif; cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+      .hero-care-option span { color: #bc8065; font-size: .95rem; }
+      .hero-care-option:hover { transform: translateY(-2px); border-color: rgba(120,143,111,.45); }
+      .hero-care-option.active { border-color: #688162; background: #688162; color: #fff; box-shadow: 0 7px 18px rgba(83,112,77,.19); }
+      .hero-care-option.active span { color: #f5d39c; }
+      .hero-selection { display: flex; align-items: flex-start; gap: 11px; min-height: 64px; margin: 9px 0 14px; padding: 12px 14px; border-left: 3px solid #d19c70; border-radius: 0 13px 13px 0; background: rgba(255,255,255,.53); }
+      .hero-selection-mark { color: #bd805f; }
+      .hero-selection strong { color: #3e5142; font: 700 .82rem "Quicksand", sans-serif; }
+      .hero-selection p { margin: 2px 0 0; color: #7b8076; font-size: .75rem; line-height: 1.4; }
+      .hero-story .hero-cta { align-items: center; gap: 11px; margin: 16px 0 17px; }
+      .hero-story .hero-cta .btn { min-width: auto; padding: 13px 20px; border-radius: 999px; background: #582888; color: white; box-shadow: 0 10px 24px rgba(88,40,136,.2); }
+      .hero-story .hero-cta .btn span { margin-left: 8px; transition: transform .2s ease; }
+      .hero-story .hero-cta .btn:hover span { display: inline-block; transform: translateX(3px); }
+      .hero-story .hero-cta .btn-wa { min-width: auto; padding: 12px 17px; border: 1px solid rgba(40,143,96,.24); background: rgba(255,255,255,.7); color: #23875c; box-shadow: none; }
+      .hero-story .badges { gap: 7px; }
+      .hero-story .badge { padding: 6px 10px; background: rgba(255,255,255,.64); color: #6f796e; font-size: .68rem; box-shadow: none; }
+      .hero-story .badge::before { color: #6c8a66; }
+      .hero-visual { position: relative; width: 100%; height: min(62vw, 590px); min-height: 450px; isolation: isolate; }
+      .hero-visual::before { content: ""; position: absolute; z-index: -1; inset: 22px -15px -15px 24px; border-radius: 46% 46% 34px 34px; background: #dce5d4; transform: rotate(3deg); }
+      .hero-visual > img { position: relative; width: 100%; height: 100%; border: 9px solid rgba(255,255,255,.85); border-radius: 46% 46% 34px 34px; object-fit: cover; object-position: 50% 44%; box-shadow: 0 28px 70px rgba(49,64,47,.18); }
+      .hero-visual-orbit { position: absolute; z-index: 1; top: 12%; right: -17px; width: 76px; height: 76px; border: 1px solid rgba(186,133,89,.45); border-radius: 50%; box-shadow: 0 0 0 9px rgba(255,255,255,.28); }
+      .hero-visual-orbit::after { content: ""; position: absolute; top: 11px; right: 8px; width: 10px; height: 10px; border-radius: 50%; background: #d4a66c; }
+      .hero-visual-note { position: absolute; z-index: 2; right: -20px; bottom: 52px; display: flex; align-items: center; gap: 11px; padding: 14px 17px; border: 1px solid rgba(255,255,255,.8); border-radius: 17px; background: rgba(255,255,255,.9); box-shadow: 0 14px 35px rgba(47,58,42,.15); backdrop-filter: blur(12px); }
+      .hero-visual-note > span { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 13px; background: #f7e9dc; color: #b57460; font-size: 1.2rem; }
+      .hero-visual-note div { display: grid; }
+      .hero-visual-note strong { color: #435346; font: 700 .78rem "Quicksand", sans-serif; }
+      .hero-visual-note small { color: #899084; font-size: .67rem; }
+      .hero-visual-stamp { position: absolute; z-index: 2; bottom: 34px; left: -28px; display: grid; width: 94px; height: 94px; align-content: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: #b77660; color: #fffaf1; font: 700 .62rem/1.3 "Quicksand", sans-serif; letter-spacing: 1px; text-align: center; transform: rotate(-9deg); box-shadow: 0 13px 26px rgba(101,62,51,.2); }
+      .hero-visual-stamp span { color: #f5d39c; font-size: .53rem; }
+      @media (max-width: 900px) {
+        .hero-story { min-height: 0; }
+        .hero-story .hero-grid { min-height: 590px; gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+        .hero-story .hero-copy { padding-right: 0; }
+        .hero-story h1 { font-size: clamp(2.8rem, 6vw, 4rem); }
+        .hero-care-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .hero-visual { height: 510px; min-height: 0; }
+        .hero-visual-note { right: -7px; }
+      }
+      @media (max-width: 700px) {
+        .hero-story { min-height: 0; padding: 28px 0 54px; }
+        .hero-story .hero-grid { width: 90%; min-height: 0; grid-template-columns: 1fr; gap: 28px; }
+        .hero-story .hero-copy { max-width: none; padding: 24px 0 0; }
+        .hero-story h1 { font-size: clamp(2.8rem, 12vw, 4.2rem); }
+        .hero-story .hero-copy > p { font-size: .94rem; }
+        .hero-story .hero-cta { flex-direction: column; align-items: stretch; width: 100%; }
+        .hero-story .hero-cta .btn, .hero-story .hero-cta .btn-wa { width: 100%; min-width: 0; text-align: center; }
+        .hero-visual { width: min(100% - 20px, 470px); height: min(115vw, 480px); min-height: 340px; margin: 0 auto; }
+        .hero-visual-note { right: -13px; bottom: 38px; }
+        .hero-visual-stamp { left: -16px; bottom: 20px; width: 79px; height: 79px; }
+      }
+      @media (max-width: 380px) {
+        .hero-care-options { gap: 6px; }
+        .hero-care-option { min-height: 41px; padding: 7px 6px; font-size: .7rem; }
+        .hero-visual { min-height: 300px; }
+        .hero-visual-note { right: -9px; padding: 10px 12px; }
+      }
+      .faq-grid, .faq-grid > * { min-width: 0; }
+      @media (max-width: 900px) {
+        .faq-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px; }
+      }
+      @media (max-width: 700px) {
+        .faq-section { padding: 68px 0; }
+        .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+        .faq-heading { max-width: 560px; margin: 0; text-align: left; }
+        .faq-heading h2 { max-width: 14ch; margin-bottom: 10px; font-size: clamp(1.9rem, 8vw, 2.3rem); line-height: 1.06; }
+        .faq-heading p { font-size: .94rem; }
+        .faq-heading .btn-wa { display: grid; width: 100%; min-height: 48px; place-items: center; margin-top: 14px; }
+        .faq-list { gap: 10px; }
+        .faq-item { border-radius: 15px; }
+        .faq-question { grid-template-columns: 8px minmax(0, 1fr) 30px; min-height: 58px; gap: 9px; padding: 13px 12px; font-size: .9rem; line-height: 1.35; }
+        .faq-toggle { width: 30px; height: 30px; }
+        .faq-answer { font-size: .86rem; }
+        .faq-answer p { padding: 0 13px 16px 29px; }
+        .faq-item.open .faq-answer { max-height: 500px; }
+        .faq-item:hover { transform: none; }
+      }
+      @media (max-width: 380px) {
+        .faq-section { padding: 58px 0; }
+        .faq-grid { gap: 18px; }
+        .faq-question { grid-template-columns: 7px minmax(0, 1fr) 28px; gap: 8px; padding: 12px 10px; font-size: .86rem; }
+        .faq-toggle { width: 28px; height: 28px; }
+        .faq-answer p { padding: 0 11px 15px 25px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        .motion-ready .reveal-on-scroll { opacity: 1; translate: none; }
       }
     </style>
   </head>
@@ -1725,37 +2065,45 @@
         </a>
         <button
           class="menu-toggle"
-          onclick="
-            document.querySelector('.nav-links').classList.toggle('active')
-          "
           aria-label="Menu"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          type="button"
         >
           ☰
         </button>
-        <nav class="nav-links">
+        <nav class="nav-links" id="site-navigation">
           <a href="#services">Services</a>
           <a href="#pricing">Plans &amp; Pricing</a>
           <a href="#scope">Scope</a>
           <a href="#why">Why TinyToes</a>
-          <a href="#founder">Our Story</a>
           <a href="#contact">Book Now</a>
         </nav>
       </div>
     </header>
 
     <!-- HERO -->
-    <section class="hero">
-      <div id="nanny-map" class="hero-map" aria-label="Map of available nannies in Bengaluru"></div>
+    <section class="hero hero-story">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="tagline">Always by your side</div>
-          <h1>Trusted <span>nannies</span><br />near you in Bengaluru</h1>
-          <p>
-            Find trusted, verified nannies near you in Bengaluru for live-in,
-            day and Japa care, and a safer, happier tomorrow.
-          </p>
+          <div class="tagline">A little more care in every day</div>
+          <h1>Care that makes<br />room for <span>more.</span></h1>
+          <p>Choose the kind of support your family needs. We’ll help you find a trusted caregiver who makes home feel a little easier.</p>
+          <div class="hero-care-picker">
+            <span class="hero-picker-label">What kind of care are you looking for?</span>
+            <div class="hero-care-options" role="group" aria-label="Choose a care type">
+              <button class="hero-care-option active" type="button" data-care="livein" aria-pressed="true"><span aria-hidden="true">⌂</span> Live-In</button>
+              <button class="hero-care-option" type="button" data-care="day" aria-pressed="false"><span aria-hidden="true">☀</span> Day Nanny</button>
+              <button class="hero-care-option" type="button" data-care="japa" aria-pressed="false"><span aria-hidden="true">♡</span> Newborn</button>
+              <button class="hero-care-option" type="button" data-care="flexi" aria-pressed="false"><span aria-hidden="true">✳</span> Flexi</button>
+            </div>
+          </div>
+          <div class="hero-selection" aria-live="polite">
+            <span class="hero-selection-mark" aria-hidden="true">✦</span>
+            <div><strong id="hero-care-title">Live-In care, made personal</strong><p id="hero-care-description">Steady, round-the-clock help in the comfort of your home.</p></div>
+          </div>
           <div class="hero-cta">
-            <a href="#contact" class="btn">Book Now</a>
+            <a href="#pricing" class="btn" id="hero-care-cta">Explore plans <span aria-hidden="true">→</span></a>
             <a
               href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny."
               class="btn btn-wa"
@@ -1764,57 +2112,14 @@
               >Chat on WhatsApp</a
             >
           </div>
-          <div class="badges">
-            <div class="badge">Aadhaar Verified</div>
-            <div class="badge">Police Checked</div>
-            <div class="badge">First-Aid Trained</div>
-          </div>
+          <div class="badges"><div class="badge">Aadhaar verified</div><div class="badge">Police checked</div><div class="badge">First-aid trained</div></div>
         </div>
 
-        <div class="map-stage">
-          <article class="nanny-card" id="nanny-card">
-            <img class="nanny-photo" id="nanny-photo" src="https://i.pravatar.cc/500?img=47" alt="Uma GP" />
-            <div class="nanny-card-head">
-              <div><h3 id="nanny-name">Uma GP</h3><span class="age" id="nanny-age">Nanny · 27 yrs</span></div>
-              <button class="heart-btn" id="heart-btn" aria-label="Save nanny">♡</button>
-            </div>
-            <ul class="nanny-meta">
-              <li><b>♥</b> <span id="nanny-training">HeyNanny-trained</span></li>
-              <li><b>✓</b> Background verified</li>
-              <li><b>✦</b> New on TinyToes</li>
-              <li>▣ <span id="nanny-experience">4 years experience</span></li>
-              <li>◷ 8–10 hours</li>
-              <li>⌖ <span id="nanny-distance">0.7 km away</span></li>
-            </ul>
-            <button class="profile-btn" id="profile-btn">View Profile &nbsp;→</button>
-          </article>
-
-          <div class="nanny-cluster" aria-label="More nannies nearby">
-            <article class="mini-nanny" data-nanny="akka">
-              <img src="https://i.pravatar.cc/300?img=32" alt="Akka Mahadevi" />
-              <strong>Akka Mahadevi B.</strong>
-              <small>✓ Available</small>
-            </article>
-            <article class="mini-nanny" data-nanny="paravva">
-              <img src="https://i.pravatar.cc/300?img=44" alt="Paravva" />
-              <strong>Paravva</strong>
-              <small>✓ 1.4 km</small>
-            </article>
-          </div>
-
-          <aside class="nearby-card">
-            <div class="online">15 nannies around you</div>
-            <p>Trusted, verified and available near your location.</p>
-            <div class="nearby-bottom">
-              <div class="avatar-stack">
-                <img src="https://i.pravatar.cc/100?img=47" alt="" />
-                <img src="https://i.pravatar.cc/100?img=32" alt="" />
-                <img src="https://i.pravatar.cc/100?img=44" alt="" />
-                <span>+12</span>
-              </div>
-              <button class="nearby-link" id="show-nannies">View Nannies →</button>
-            </div>
-          </aside>
+        <div class="hero-visual" aria-label="An Indian mother holding her newborn">
+          <img src="{{ asset('images/page/indian-mother-newborn.jpg') }}" alt="Indian mother in a sari holding her newborn close" fetchpriority="high" />
+          <div class="hero-visual-orbit" aria-hidden="true"></div>
+          <div class="hero-visual-note"><span aria-hidden="true">♡</span><div><strong>Care, close to home</strong><small>For all the little moments</small></div></div>
+          <div class="hero-visual-stamp" aria-hidden="true">LITTLE<br />STEPS<br /><span>BIG CARE</span></div>
         </div>
       </div>
     </section>
@@ -1822,140 +2127,65 @@
     <!-- SERVICES -->
     <section id="services" class="services">
       <div class="container">
-        <h2 class="section-title">Our Services</h2>
-        <p class="section-sub">
-          Right care. Right people. Right support. For every stage of life.
-        </p>
-
-        <div class="sgrid">
-          <div class="scard">
-            <div class="sfig">
-              <img
-                src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=85"
-                alt="Indian family with a baby at home"
-                loading="lazy"
-              />
-            </div>
-            <div class="sbody">
-              <h3>Live-In Nanny</h3>
-              <p>Round-the-clock care, living with your family.</p>
-              <div class="sfee">
-                <div class="row">
-                  <span class="label">TinyToes fee from</span
-                  ><strong>₹15,999 + GST</strong>
-                </div>
-                <div class="row">
-                  <span class="label">Nanny salary from</span
-                  ><strong>₹26,000/mo</strong>
-                </div>
-              </div>
-              <a href="#pricing" class="btn btn-outline">View Plans</a>
-            </div>
+        <div class="services-heading">
+          <div class="services-heading-copy">
+            <div class="services-eyebrow">THOUGHTFUL CARE, MADE PERSONAL</div>
+            <h2 class="section-title">Care for your<br />kind of family.</h2>
+            <p class="section-sub">From newborn days to your everyday rhythm, find the support that fits your home and your life.</p>
           </div>
+          <div class="services-note"><span aria-hidden="true">✳</span><div>One trusted team.<br /><strong>Care at every stage.</strong></div></div>
+        </div>
 
-          <div class="scard">
-            <div class="sfig">
-              <img
-                src="https://images.unsplash.com/photo-1576765608866-5b51046431be?auto=format&fit=crop&w=900&q=85"
-                alt="Indian woman caring for a small child in Pune"
-                loading="lazy"
-              />
-            </div>
-            <div class="sbody">
-              <h3>Day Nanny</h3>
-              <p>Reliable daytime care for your little one.</p>
-              <div class="sfee">
-                <div class="row">
-                  <span class="label">TinyToes fee from</span
-                  ><strong>₹7,999 + GST</strong>
-                </div>
-                <div class="row">
-                  <span class="label">Nanny salary from</span
-                  ><strong>₹15,000/mo</strong>
-                </div>
-              </div>
-              <a href="#pricing" class="btn btn-outline">View Plans</a>
-            </div>
-          </div>
-
-          <div class="scard">
-            <div class="sfig">
-              <img
-                src="https://images.unsplash.com/photo-1494386346843-e1228450714e?auto=format&fit=crop&w=900&q=85"
-                alt="Indian newborn baby sleeping peacefully"
-                loading="lazy"
-              />
-            </div>
-            <div class="sbody">
+        <div class="services-layout">
+          <article class="service-feature">
+            <img src="{{ asset('images/page/indian-mother-newborn.jpg') }}" alt="Indian mother in a sari holding her newborn close" loading="lazy" />
+            <div class="service-feature-content">
+              <span class="service-tag">✿ &nbsp; Mother &amp; newborn care</span>
               <h3>Japa Care</h3>
-              <p>Specialised care for new mothers and newborns.</p>
-              <div class="sfee">
-                <div class="row">
-                  <span class="label">TinyToes fee from</span
-                  ><strong>₹16,999 + GST</strong>
-                </div>
-                <div class="row">
-                  <span class="label">Nanny salary</span
-                  ><strong>₹37,000/mo</strong>
-                </div>
+              <p>Gentle, specialised support for new mothers and their little ones in those first precious months.</p>
+              <div class="feature-bottom">
+                <div class="feature-price"><span>TinyToes fee from</span><strong>₹15,999 + GST</strong><span>Nanny salary from ₹37,000/mo</span></div>
+                <a href="#pricing" class="feature-link">Explore care <span aria-hidden="true">→</span></a>
               </div>
-              <a href="#pricing" class="btn btn-outline">View Plans</a>
             </div>
-          </div>
+          </article>
 
-          <div class="scard">
-            <div class="sfig">
-              <img
-                src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=85"
-                alt="Indian mother and child spending time together"
-                loading="lazy"
-              />
-            </div>
-            <div class="sbody">
-              <h3>Flexi Care</h3>
-              <p>Flexible childcare, whenever you need it.</p>
-              <div class="sfee">
-                <div class="row">
-                  <span class="label">Starting from</span
-                  ><strong>₹2,000 + GST</strong>
-                </div>
-                <div class="row">
-                  <span class="label">Billed per</span><strong>Day</strong>
-                </div>
+          <div class="service-menu" aria-label="More care options">
+            <article class="service-row">
+              <img src="{{ asset('images/page/indian-nanny-toddler.jpg') }}" alt="Indian nanny helping a toddler play with a shape toy" loading="lazy" />
+              <div class="service-row-copy">
+                <div class="service-row-top"><h3>Live-In Nanny</h3></div>
+                <p>Round-the-clock care, right at home.</p>
+                <div class="service-price-list"><span>Service <strong>₹14,999 + GST</strong></span><span>Salary <strong>₹26,000/mo</strong></span></div>
+                <a href="#pricing" class="service-row-link">View plans <span aria-hidden="true">→</span></a>
               </div>
-              <a href="#contact" class="btn btn-outline">Book a Day</a>
-            </div>
-          </div>
-
-          <div class="scard soon">
-            <div class="sfig">
-              <span class="soon-badge">Coming Soon</span>
-              <img
-                src="https://images.unsplash.com/photo-1581579185169-cf2c487c8a1d?auto=format&fit=crop&w=900&q=85"
-                alt="Elderly care"
-                loading="lazy"
-              />
-            </div>
-            <div class="sbody">
-              <h3>Elderly Care</h3>
-              <p>Compassionate care for your loved ones.</p>
-              <div style="margin-top: 16px">
-                <span
-                  style="
-                    display: inline-block;
-                    background: #e8e8e8;
-                    color: #888;
-                    font-size: 0.72rem;
-                    font-weight: 700;
-                    padding: 4px 12px;
-                    border-radius: 50px;
-                  "
-                  >Coming Soon</span
-                >
+            </article>
+            <article class="service-row">
+              <img src="{{ asset('images/page/indian-caregiver-baby.jpg') }}" alt="Indian caregiver in a sari playing with a crawling baby" loading="lazy" />
+              <div class="service-row-copy">
+                <div class="service-row-top"><h3>Day Nanny</h3></div>
+                <p>Reliable daytime care for your little one.</p>
+                <div class="service-price-list"><span>Service <strong>₹6,999 + GST</strong></span><span>Salary <strong>₹15,000/mo</strong></span></div>
+                <a href="#pricing" class="service-row-link">View plans <span aria-hidden="true">→</span></a>
               </div>
-            </div>
+            </article>
+            <article class="service-row">
+              <img src="{{ asset('images/page/indian-mother-baby.jpg') }}" alt="Indian mother in a sari holding her baby" loading="lazy" />
+              <div class="service-row-copy">
+                <div class="service-row-top"><h3>Flexi Care</h3></div>
+                <p>Flexible childcare when your plans need it.</p>
+                <div class="service-price-list"><span>Starting <strong>₹1,000 + GST</strong></span><span>Billed <strong>per day</strong></span></div>
+                <a href="#contact" class="service-row-link">Book a day <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
           </div>
         </div>
+
+        <article class="elderly-teaser">
+          <img src="{{ asset('images/page/indian-elder-care.jpg') }}" alt="Indian caregiver supporting an older woman in a sari" loading="lazy" />
+          <div><h3>Elderly Care</h3><p>Compassionate support for the people who have always cared for you.</p></div>
+          <span class="service-coming">COMING SOON</span>
+        </article>
       </div>
     </section>
 
@@ -2004,7 +2234,7 @@
             <div class="pcard">
               <div class="pname">Family</div>
               <div class="pvalid">Valid 6 months</div>
-              <div class="pprice">₹15,999</div>
+              <div class="pprice">₹14,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">Consistent care for your baby's development.</p>
               <div class="psal">
@@ -2022,7 +2252,7 @@
             <div class="pcard featured">
               <div class="pname">Forever</div>
               <div class="pvalid">Valid 12 months</div>
-              <div class="pprice">₹29,999</div>
+              <div class="pprice">₹28,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">
                 Long-term care for a happier, healthier tomorrow.
@@ -2051,7 +2281,7 @@
             <div class="pcard">
               <div class="pname">Hello</div>
               <div class="pvalid">Valid 1 month</div>
-              <div class="pprice">₹7,999</div>
+              <div class="pprice">₹6,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">A great way to get started with trusted care.</p>
               <div class="psal">
@@ -2069,7 +2299,7 @@
             <div class="pcard">
               <div class="pname">Together</div>
               <div class="pvalid">Valid 3 months</div>
-              <div class="pprice">₹9,999</div>
+              <div class="pprice">₹8,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">
                 More time for stronger bonds and greater comfort.
@@ -2089,7 +2319,7 @@
             <div class="pcard">
               <div class="pname">Family</div>
               <div class="pvalid">Valid 6 months</div>
-              <div class="pprice">₹15,999</div>
+              <div class="pprice">₹14,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">
                 Consistent daytime care for your child's development.
@@ -2109,7 +2339,7 @@
             <div class="pcard featured">
               <div class="pname">Forever</div>
               <div class="pvalid">Valid 12 months</div>
-              <div class="pprice">₹29,999</div>
+              <div class="pprice">₹28,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">
                 Long-term daytime care for a happier, healthier tomorrow.
@@ -2138,7 +2368,7 @@
             <div class="pcard">
               <div class="pname">Comfort</div>
               <div class="pvalid">Valid 3 months</div>
-              <div class="pprice">₹16,999</div>
+              <div class="pprice">₹15,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">
                 Expert support during your most important days.
@@ -2158,7 +2388,7 @@
             <div class="pcard featured">
               <div class="pname">Complete</div>
               <div class="pvalid">Valid 6 months</div>
-              <div class="pprice">₹24,999</div>
+              <div class="pprice">₹23,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
               <p class="pdesc">
                 Extended support for a confident postpartum journey.
@@ -2181,10 +2411,10 @@
         <div class="calc-example">
           <strong>Example — Day Nanny · Family plan (6 months):</strong>
           <div class="lines">
-            ₹15,999 TinyToes fee + ₹2,880 (18% GST) + ₹90,000 nanny salary
+            ₹14,999 TinyToes fee + ₹2,700 (18% GST) + ₹90,000 nanny salary
             (₹15,000 × 6 months)
           </div>
-                   <span class="total">Total: ₹1,08,879</span>
+                   <span class="total">Total: ₹1,07,699</span>
         </div>
 
         <!-- FLEXI -->
@@ -2199,9 +2429,9 @@
               <p class="flexi-range">
                 <strong>Day, Live-In, Japa</strong> · starting at
               </p>
-              <div class="fprice">₹2,000 + GST / day</div>
+              <div class="fprice">₹1,000 + GST / day</div>
               <div class="fsmall">
-                ₹2,000 – ₹3,500 depending on requirement · confirmed before
+                ₹1,000 – ₹2,500 depending on requirement · confirmed before
                 booking
               </div>
               <div class="flexi-points">
@@ -2373,111 +2603,63 @@
 
     <!-- WHY TINYTOES -->
     <section id="why" class="why">
-      <div class="container">
-        <h2 class="section-title">Why TinyToes?</h2>
-        <p class="section-sub">
-          The trusted choice for nanny care in India.
-        </p>
-
-        <div class="compare">
-          <div class="ccol cprob">
-            <h3>Traditional Care</h3>
-            <div class="citem">
-              <div class="mark">1</div>
-              <div>
-                <h4>Unverified caregivers</h4>
-                <p>Anyone can apply, no thorough checks.</p>
-              </div>
-            </div>
-            <div class="citem">
-              <div class="mark">2</div>
-              <div>
-                <h4>Hidden fees</h4>
-                <p>Prices can increase unexpectedly.</p>
-              </div>
-            </div>
-            <div class="citem">
-              <div class="mark">3</div>
-              <div>
-                <h4>Inflexible contracts</h4>
-                <p>Long-term commitments with no trial period.</p>
-              </div>
-            </div>
-            <div class="citem">
-              <div class="mark">4</div>
-              <div>
-                <h4>Limited support</h4>
-                <p>Help is not always available when you need it.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="ccol csol">
-            <h3>With TinyToes</h3>
-            <div class="citem">
-              <div class="mark">✔</div>
-              <div>
-                <h4>Thoroughly vetted nannies</h4>
-                <p>Aadhaar-verified, police-checked, trained in childcare.</p>
-              </div>
-            </div>
-            <div class="citem">
-              <div class="mark">✔</div>
-              <div>
-                <h4>Transparent pricing</h4>
-                <p>Clear, upfront about fees. No hidden charges.</p>
-              </div>
-            </div>
-            <div class="citem">
-              <div class="mark">✔</div>
-              <div>
-                <h4>Flexible plans</h4>
-                <p>Choose from various plans. Change or cancel anytime.</p>
-              </div>
-            </div>
-            <div class="citem">
-              <div class="mark">✔</div>
-              <div>
-                <h4>24/7 support</h4>
-                <p>We're here for you, day or night.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOUNDER -->
-    <section id="founder" class="founder">
-      <div class="container founder-grid">
-        <div class="founder-img">
+      <div class="container why-layout">
+        <div class="why-visual">
           <img
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85"
-            alt="Priya Sharma, Founder of TinyToes"
+            src="{{ asset('images/page/indian-caregiver-baby.jpg') }}"
+            alt="Indian caregiver in a sari engaging a baby at home"
             loading="lazy"
           />
-        </div>
-        <div>
-          <h2>Meet Our Founder</h2>
-          <p class="lead">
-            Committed to bringing you the best in nanny care.
-          </p>
-          <p>
-            With a background in early childhood education and years of
-            experience as a caregiver, I founded TinyToes to provide trusted,
-            high-quality nanny services to families in India. We understand that
-            choosing a nanny is a big decision, and we're here to support you
-            every step of the way.
-          </p>
-          <p>
-            At TinyToes, we believe in a personal touch. That's why we get to
-            know each family and nanny personally, ensuring a perfect match for
-            your unique needs.
-          </p>
-          <div class="sig">
-            <span>— Priya Sharma</span>
-            <div>Founder, TinyToes</div>
+          <div class="why-photo-caption">
+            <span>Care that feels like family</span>
+            <strong>Little moments. Lasting trust.</strong>
           </div>
+          <div class="why-rating-card">
+            <span class="why-rating-stars" aria-label="Five stars">★★★★★</span>
+            <strong>4.9 <small>/ 5</small></strong>
+            <span>parent rating</span>
+          </div>
+        </div>
+
+        <div class="why-copy">
+          <div class="why-kicker"><span>WHY FAMILIES CHOOSE US</span><i></i></div>
+          <h2>More than a match.<br /><em>Peace of mind.</em></h2>
+          <p class="why-intro">
+            The right care brings a little more ease to every day. We help you find a caregiver you can welcome into your family with confidence.
+          </p>
+
+          <div class="why-features">
+            <article class="why-feature">
+              <span class="why-feature-icon" aria-hidden="true">✓</span>
+              <div>
+                <h3>Carefully vetted</h3>
+                <p>Aadhaar-verified, police-checked and trained in childcare.</p>
+              </div>
+            </article>
+            <article class="why-feature">
+              <span class="why-feature-icon" aria-hidden="true">₹</span>
+              <div>
+                <h3>Clear from day one</h3>
+                <p>Upfront fees make it easier to plan with confidence.</p>
+              </div>
+            </article>
+            <article class="why-feature">
+              <span class="why-feature-icon" aria-hidden="true">↔</span>
+              <div>
+                <h3>Plans that fit your life</h3>
+                <p>Choose the care you need, with flexibility to change plans.</p>
+              </div>
+            </article>
+            <article class="why-feature">
+              <span class="why-feature-icon" aria-hidden="true">♡</span>
+              <div>
+                <h3>Here when you need us</h3>
+                <p>Our support team is available around the clock.</p>
+              </div>
+            </article>
+          </div>
+
+          <a class="why-link" href="#contact">Find care for your family <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -2643,39 +2825,39 @@
 
         <div class="faq-list">
           <article class="faq-item open">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>What plans do you offer?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="true"><span class="faq-dot"></span><span>What plans do you offer?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>We offer Live-In, Day Nanny and Japa Care plans, along with short-duration Flexi Care options.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>Are prices inclusive of GST?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>Are prices inclusive of GST?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>Our listed service fees are before 18% GST. The GST amount is clearly shown before checkout.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>How are caregivers verified?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>How are caregivers verified?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>Caregivers go through identity, Aadhaar, background and police verification, plus interviews and reference checks.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>Can I meet the caregiver before she joins?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>Can I meet the caregiver before she joins?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>Yes. You can meet shortlisted caregivers through a secure video interview before making your choice.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>What if a caregiver leaves or isn't the right fit?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>What if a caregiver leaves or isn't the right fit?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>Our support team can help with a suitable replacement according to the plan's replacement policy.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>What is Flexi Care?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>What is Flexi Care?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>Flexi Care provides short-duration care for families who need a verified caregiver for a day or a few days.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>Is elderly care available?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>Is elderly care available?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>Elderly Care is coming soon. Please contact us to register your interest and receive updates.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>Which cities do you serve?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>Which cities do you serve?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>We currently focus on Bengaluru and are expanding services to more Indian cities.</p></div>
           </article>
           <article class="faq-item">
-            <button class="faq-question" type="button"><span class="faq-dot"></span><span>How does payment work?</span><span class="faq-toggle">⌄</span></button>
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-dot"></span><span>How does payment work?</span><span class="faq-toggle">⌄</span></button>
             <div class="faq-answer"><p>The TinyToes service fee is paid to TinyToes, while the nanny's monthly salary is paid directly to the nanny.</p></div>
           </article>
         </div>
@@ -2715,7 +2897,6 @@
           <a href="#pricing">Plans &amp; Pricing</a>
           <a href="#scope">Scope</a>
           <a href="#why">Why TinyToes</a>
-          <a href="#founder">Our Story</a>
           <a href="#contact">Book Now</a>
         </div>
 
@@ -2760,9 +2941,7 @@
       <div class="fbottom">
         <div>© 2026 TinyToes. Made with care in Bengaluru.</div>
         <div class="legal">
-          <a href="#">Terms of Service</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Refund Policy</a>
+          <a href="#">Refund & Cancellation Policy</a>
         </div>
       </div>
     </footer>
@@ -2783,137 +2962,44 @@
 
     <!-- Scripts -->
     <script>
-      // Initialize the TinyToes nanny map
-      if (window.L) {
-        var nannyMap = L.map("nanny-map", {
-          center: [12.9719, 77.5946],
-          zoom: 14,
-          zoomControl: false,
-          scrollWheelZoom: false,
-          dragging: true
-        });
-
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19,
-          attribution: false
-        }).addTo(nannyMap);
-
-        L.control.zoom({ position: "bottomright" }).addTo(nannyMap);
-
-        var nannyLocations = {
-          uma: {
-            name: "Uma GP",
-            age: "27 yrs",
-            photo: "https://i.pravatar.cc/500?img=47",
-            training: "HeyNanny-trained",
-            experience: "4 years experience",
-            distance: "0.7 km away",
-            lat: 12.9739,
-            lng: 77.5947
-          },
-          akka: {
-            name: "Akka Mahadevi B.",
-            age: "31 yrs",
-            photo: "https://i.pravatar.cc/300?img=32",
-            training: "TinyToes verified",
-            experience: "6 years experience",
-            distance: "1.2 km away",
-            lat: 12.9687,
-            lng: 77.6015
-          },
-          paravva: {
-            name: "Paravva",
-            age: "29 yrs",
-            photo: "https://i.pravatar.cc/300?img=44",
-            training: "Japa care trained",
-            experience: "5 years experience",
-            distance: "1.4 km away",
-            lat: 12.9758,
-            lng: 77.6071
-          }
-        };
-
-        var activeMarker = null;
-
-        function nannyIcon(photo, active) {
-          return L.divIcon({
-            className: "nanny-marker" + (active ? " active" : ""),
-            html: '<img src="' + photo + '" alt="Nanny" />',
-            iconSize: [64, 64],
-            iconAnchor: [32, 32]
+      // Let families preview the care option that fits them.
+      var heroCareOptions = {
+        livein: { title: "Live-In care, made personal", description: "Steady, round-the-clock help in the comfort of your home.", action: "Explore plans", target: "pricing", plan: "livein" },
+        day: { title: "A helping hand through the day", description: "Reliable daytime care that fits your family’s routine.", action: "Explore plans", target: "pricing", plan: "day" },
+        japa: { title: "Gentle care for new beginnings", description: "Thoughtful support for new mothers and their newborns.", action: "Explore plans", target: "pricing", plan: "japa" },
+        flexi: { title: "Care when you need it", description: "Flexible support for a day or a few days, arranged around you.", action: "Ask about Flexi Care", target: "contact", plan: null }
+      };
+      var heroCareTitle = document.getElementById("hero-care-title");
+      var heroCareDescription = document.getElementById("hero-care-description");
+      var heroCareCta = document.getElementById("hero-care-cta");
+      var selectedHeroCare = "livein";
+      document.querySelectorAll(".hero-care-option").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var care = heroCareOptions[button.dataset.care];
+          if (!care) return;
+          selectedHeroCare = button.dataset.care;
+          document.querySelectorAll(".hero-care-option").forEach(function (option) {
+            var isSelected = option === button;
+            option.classList.toggle("active", isSelected);
+            option.setAttribute("aria-pressed", String(isSelected));
           });
-        }
-
-        function showNanny(key) {
-          var nanny = nannyLocations[key];
-          if (!nanny) return;
-
-          document.getElementById("nanny-card").classList.remove("hidden");
-          document.getElementById("nanny-name").textContent = nanny.name;
-          document.getElementById("nanny-age").textContent = "Nanny · " + nanny.age;
-          document.getElementById("nanny-photo").src = nanny.photo;
-          document.getElementById("nanny-photo").alt = nanny.name;
-          document.getElementById("nanny-training").textContent = nanny.training;
-          document.getElementById("nanny-experience").textContent = nanny.experience;
-          document.getElementById("nanny-distance").textContent = nanny.distance;
-
-          nannyMap.flyTo([nanny.lat, nanny.lng], 15, { duration: 0.8 });
-        }
-
-        Object.keys(nannyLocations).forEach(function (key) {
-          var nanny = nannyLocations[key];
-          var marker = L.marker([nanny.lat, nanny.lng], {
-            icon: nannyIcon(nanny.photo, key === "uma")
-          }).addTo(nannyMap);
-
-          marker.key = key;
-          marker.on("click", function () {
-            if (activeMarker) {
-              activeMarker.setIcon(nannyIcon(nannyLocations[activeMarker.key].photo, false));
-            }
-            marker.setIcon(nannyIcon(nanny.photo, true));
-            activeMarker = marker;
-            showNanny(key);
-          });
-
-          if (key === "uma") activeMarker = marker;
+          heroCareTitle.textContent = care.title;
+          heroCareDescription.textContent = care.description;
+          heroCareCta.textContent = care.action + " →";
+          heroCareCta.href = "#" + care.target;
         });
-
-        document.querySelectorAll(".mini-nanny").forEach(function (card) {
-          card.addEventListener("click", function () {
-            showNanny(card.dataset.nanny);
-          });
-        });
-
-        document.getElementById("show-nannies").addEventListener("click", function () {
-          nannyMap.flyTo([12.9725, 77.598], 15, { duration: 0.8 });
-          document.getElementById("nanny-card").classList.remove("hidden");
-        });
-
-        document.getElementById("heart-btn").addEventListener("click", function () {
-          this.classList.toggle("liked");
-          this.textContent = this.classList.contains("liked") ? "♥" : "♡";
-        });
-
-        document.getElementById("profile-btn").addEventListener("click", function () {
-          document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-        });
-
-        nannyMap.on("click", function () {
-          document.getElementById("nanny-card").classList.add("hidden");
-        });
-
-        window.addEventListener("resize", function () {
-          nannyMap.invalidateSize();
-        });
-
-        setTimeout(function () { nannyMap.invalidateSize(); }, 100);
-      }
+      });
+      heroCareCta.addEventListener("click", function () {
+        var care = heroCareOptions[selectedHeroCare];
+        if (!care || !care.plan) return;
+        var matchingPlanTab = document.querySelector('.plans .tabs [data-tab="' + care.plan + '"]');
+        if (matchingPlanTab) matchingPlanTab.click();
+      });
 
       // Pricing tab interactions
-      document.querySelectorAll(".tabs .tab").forEach(function (tab) {
+      document.querySelectorAll(".plans .tabs .tab").forEach(function (tab) {
         tab.addEventListener("click", function () {
-          document.querySelectorAll(".tabs .tab").forEach(function (item) {
+          document.querySelectorAll(".plans .tabs .tab").forEach(function (item) {
             item.classList.remove("active");
           });
           document.querySelectorAll(".plans .panel").forEach(function (panel) {
@@ -2963,10 +3049,55 @@
           var wasOpen = item.classList.contains("open");
           document.querySelectorAll(".faq-item").forEach(function (other) {
             other.classList.remove("open");
+            other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
           });
-          if (!wasOpen) item.classList.add("open");
+          if (!wasOpen) {
+            item.classList.add("open");
+            button.setAttribute("aria-expanded", "true");
+          }
         });
       });
+
+      var menuToggle = document.querySelector(".menu-toggle");
+      var navigation = document.querySelector(".nav-links");
+      if (menuToggle && navigation) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = navigation.classList.toggle("active");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        navigation.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navigation.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var revealTargets = document.querySelectorAll([
+          ".services .service-feature", ".services .service-row", ".services .elderly-teaser", ".plans .cost-explainer", ".plans .tabs", ".plans .panel.active",
+          ".plans .calc-example", ".plans .flexi", ".scope .tabs", ".scope .panel.active",
+          ".scope .scope-note", ".why-visual", ".why-copy", ".why-feature",
+          ".trust-stat", ".contact .cinfo", ".contact #contact-form", ".process-card", ".process-step",
+          ".brighter-banner", ".faq-heading", ".faq-item", ".final-cta-card"
+        ].join(", "));
+
+        document.documentElement.classList.add("motion-ready");
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+        revealTargets.forEach(function (element, index) {
+          element.classList.add("reveal-on-scroll");
+          element.style.setProperty("--reveal-delay", (index % 4) * 75 + "ms");
+          revealObserver.observe(element);
+        });
+      }
     </script>
     @if (session('contact-success') || $errors->any())
       <script>
