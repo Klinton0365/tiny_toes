@@ -2052,6 +2052,32 @@
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
         .motion-ready .reveal-on-scroll { opacity: 1; translate: none; }
       }
+
+      /* Refund & Cancellation Policy popup */
+      .policy-modal { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(92vw, 820px); max-height: 88vh; padding: 0; border: 0; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(48, 32, 71, .35); overflow: hidden; }
+      .policy-modal[open] { display: flex; flex-direction: column; animation: policyIn .22s ease-out; }
+      .policy-modal::backdrop { background: rgba(48, 32, 71, .55); backdrop-filter: blur(3px); }
+      @keyframes policyIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+      .policy-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 26px; background: var(--lavender); border-bottom: 1px solid var(--line); }
+      .policy-modal-head h2 { margin: 0; font-size: 1.3rem; color: var(--teal); }
+      .policy-close { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: var(--teal); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-sm); }
+      .policy-close:hover, .policy-close:focus-visible { background: var(--teal); color: #fff; }
+      .policy-modal-body { padding: 8px 26px 28px; overflow-y: auto; line-height: 1.65; font-size: .96rem; }
+      .policy-modal-body h3 { margin: 24px 0 8px; font-size: 1.05rem; color: var(--teal); }
+      .policy-modal-body h4 { margin: 16px 0 6px; font-size: .98rem; color: var(--ink); }
+      .policy-modal-body p { margin: 0 0 10px; }
+      .policy-modal-body ul, .policy-modal-body ol { margin: 0 0 12px; padding-left: 22px; }
+      .policy-modal-body li { margin-bottom: 4px; }
+      .policy-modal-body a { color: var(--teal); font-weight: 600; }
+      .policy-table-wrap { overflow-x: auto; margin: 12px 0 14px; }
+      .policy-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+      .policy-table th, .policy-table td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; }
+      .policy-table th { background: var(--lavender); color: var(--teal); }
+      body.policy-open { overflow: hidden; }
+      @media (max-width: 600px) {
+        .policy-modal { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+        .policy-modal-head, .policy-modal-body { padding-left: 18px; padding-right: 18px; }
+      }
     </style>
   </head>
   <body>
@@ -2941,10 +2967,200 @@
       <div class="fbottom">
         <div>© 2026 TinyToes. Made with care in Bengaluru.</div>
         <div class="legal">
-          <a href="#">Refund & Cancellation Policy</a>
+          <a href="#refund-policy" data-open-policy="refund-policy">Refund & Cancellation Policy</a>
         </div>
       </div>
     </footer>
+
+    <!-- Refund & Cancellation Policy popup -->
+    <dialog id="refund-policy" class="policy-modal" aria-labelledby="refund-policy-title">
+      <div class="policy-modal-head">
+        <h2 id="refund-policy-title">TinyToes – Refund &amp; Cancellation Policy</h2>
+        <button type="button" class="policy-close" data-close-policy aria-label="Close policy">&times;</button>
+      </div>
+      <div class="policy-modal-body">
+        <h3>1. Introduction</h3>
+        <p>At TinyToes, we strive to provide reliable, transparent, and professional caregiving services.</p>
+        <p>This Refund &amp; Cancellation Policy outlines the conditions under which customers may request a refund, cancel their service booking, or opt for caregiver replacement.</p>
+        <p>This Policy applies to services booked through TinyToes.</p>
+        <p>All refund decisions will be subject to the terms communicated at booking and applicable Indian consumer protection laws.</p>
+
+        <h3>2. Service Facilitation Fee and Enrollment Fee</h3>
+        <p>TinyToes charges a Service Facilitation Fee (SFF) for caregiver sourcing, matching, coordination, and support during the selected plan validity.</p>
+        <p>A plan-specific Enrollment Fee is collected to initiate the caregiver matching process.</p>
+        <p>The Enrollment Fee forms part of the total SFF and is adjusted against the selected plan amount.</p>
+        <h4>Enrollment Fee Structure</h4>
+        <div class="policy-table-wrap">
+          <table class="policy-table">
+            <thead>
+              <tr><th>Plan</th><th>Total SFF (Excl. GST)</th><th>Enrollment Fee</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hello</td><td>₹7,999</td><td>₹2,000</td></tr>
+              <tr><td>Together</td><td>₹9,999</td><td>₹3,000</td></tr>
+              <tr><td>Family</td><td>₹15,999</td><td>₹4,000</td></tr>
+              <tr><td>Forever</td><td>₹29,999</td><td>₹5,000</td></tr>
+              <tr><td>Comfort</td><td>₹16,999</td><td>₹4,000</td></tr>
+              <tr><td>Complete</td><td>₹24,999</td><td>₹5,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The Enrollment Fee is ordinarily non-refundable, except where applicable law requires otherwise.</p>
+        <p>All fees are subject to applicable GST.</p>
+
+        <h3>3. Full Refund Eligibility</h3>
+        <p>A customer may be eligible for a refund of 100% of the SFF excluding the Enrollment Fee under the following circumstances.</p>
+        <h4>3.1 No Caregiver Profiles Shared</h4>
+        <p>If TinyToes is unable to share any suitable caregiver profiles and the customer decides to cancel the booking, the customer will be eligible for a refund of the SFF paid, including the Enrollment Fee.</p>
+        <h4>3.2 No Caregiver Selected</h4>
+        <p>If TinyToes shares caregiver profiles but the customer does not select any caregiver, the customer may request cancellation.</p>
+        <p>In such cases, the customer will be eligible for a refund of 100% of the SFF paid, excluding the Enrollment Fee, provided no caregiver has joined.</p>
+        <h4>3.3 Caregiver No-Show on Joining</h4>
+        <p>If a selected caregiver fails to report on the mutually confirmed joining date, the customer may choose either:</p>
+        <ul>
+          <li>A replacement caregiver without an additional SFF.</li>
+          <li>Cancellation and a refund of 100% of the SFF paid, excluding the Enrollment Fee.</li>
+        </ul>
+        <p>The customer must communicate their preferred resolution to TinyToes.</p>
+        <p>These provisions do not restrict any greater refund or other remedy required under applicable law.</p>
+
+        <h3>4. Cancellation Before Caregiver Joining</h3>
+        <p>If a customer cancels the booking after initiating the selection process, and the cancellation does not qualify for a full refund under Clause 3, a deduction of 50% of the total plan SFF may apply.</p>
+        <p>This includes cancellation after confirming a caregiver or withdrawing from an agreed selection or interview arrangement for personal reasons.</p>
+        <p>The 50% deduction will be calculated on the entire plan SFF, excluding GST.</p>
+        <p>The Enrollment Fee is already included in the total SFF and will not be deducted again.</p>
+
+        <h3>5. Cancellation After Caregiver Joining</h3>
+        <p>Refund eligibility after caregiver joining depends on the total number of service days completed.</p>
+        <h4>5.1 Fewer Than 15 Service Days</h4>
+        <p>If the caregiver has completed fewer than 15 service days, the customer may choose:</p>
+        <ul>
+          <li>A replacement caregiver under the active service plan; or</li>
+          <li>Cancellation with a deduction of 50% of the total plan SFF, excluding GST.</li>
+        </ul>
+        <p>The remaining eligible amount will be refunded, subject to the payment received and applicable tax adjustments.</p>
+        <h4>5.2 15 or More Service Days</h4>
+        <p>If the caregiver has completed 15 or more service days, the SFF will ordinarily be non-refundable.</p>
+        <p>The customer may continue requesting eligible caregiver replacements during the remaining plan validity or opt for a Credit Note which allows them to avail service at a future date.</p>
+        <h4>5.3 Calculation of Service Days</h4>
+        <p>For the purpose of determining refund eligibility:</p>
+        <ul>
+          <li>Service days completed by the first caregiver and any replacement caregivers will be combined.</li>
+          <li>Only days on which caregiving services were actually provided will count.</li>
+          <li>A change of caregiver will not reset the accumulated service-day count.</li>
+        </ul>
+        <p>For example, if the first caregiver completes 8 service days and the replacement completes 7 service days, the total will be considered 15 service days.</p>
+        <p>These provisions remain subject to applicable statutory rights and remedies for deficient services.</p>
+
+        <h3>6. Customer-Initiated Cancellation</h3>
+        <p>If a customer chooses to discontinue the service for personal reasons, a 50% deduction of the total plan SFF may apply, subject to the other eligibility conditions in this Policy.</p>
+        <p>Examples include:</p>
+        <ul>
+          <li>Relocation to another location or city.</li>
+          <li>Changes in childcare requirements.</li>
+          <li>Independently hiring another caregiver.</li>
+          <li>No longer requiring caregiving services.</li>
+          <li>Changes in personal or family circumstances.</li>
+        </ul>
+        <p>The deduction will be calculated on the entire plan amount excluding GST.</p>
+        <p>The Enrollment Fee will not be deducted separately again.</p>
+        <p>Where another provision of this Policy provides a greater refund entitlement, or applicable law requires a different outcome, that provision or legal requirement will prevail.</p>
+
+        <h3>7. Refund Calculation</h3>
+        <p>Where a 50% deduction applies, the deduction will be calculated on the entire plan SFF, including GST.</p>
+        <h4>Important Conditions</h4>
+        <ol>
+          <li>The 50% deduction is calculated on the entire plan SFF, not on the amount remaining after the Enrollment Fee.</li>
+          <li>The Enrollment Fee is included in the deduction calculation and is not deducted twice.</li>
+          <li>Any refund payable cannot exceed the eligible amount actually received from the customer.</li>
+          <li>For partially paid bookings, any unpaid balance, applicable cancellation liability, and refund eligibility will be reconciled according to the agreed payment terms and applicable law.</li>
+          <li>GST adjustments will be handled separately in accordance with applicable tax requirements.</li>
+        </ol>
+
+        <h3>8. Caregiver Replacement Instead of Refund</h3>
+        <p>Customers may choose to continue their active plan by requesting a replacement caregiver rather than cancelling the service.</p>
+        <p>TinyToes will make reasonable efforts to identify and share suitable replacement profiles based on:</p>
+        <ul>
+          <li>Service location.</li>
+          <li>Working hours.</li>
+          <li>Caregiver availability.</li>
+          <li>Required experience and language.</li>
+          <li>Nature of the caregiving requirement.</li>
+        </ul>
+        <p>Eligible replacements will not attract an additional SFF during the active plan validity.</p>
+        <p>Replacement timelines may vary depending on the availability of suitable caregivers.</p>
+
+        <h3>9. Flexi-Care Refund Policy</h3>
+        <p>For Flexi-Care or on-demand caregiving services, the following conditions will ordinarily apply:</p>
+        <h4>9.1 Service Not Provided</h4>
+        <p>If TinyToes fails to provide the booked service, the customer will be eligible for a 100% refund of the amount paid for the unprovided service.</p>
+        <h4>9.2 Cancellation After Service Commencement</h4>
+        <p>If the customer cancels after the service has commenced, a 50% refund of the applicable service fee may be offered, subject to the service already delivered, booking terms, and applicable law.</p>
+        <p>Any specific Flexi-Care cancellation conditions will be disclosed before booking.</p>
+
+        <h3>10. Refund Request Procedure</h3>
+        <p>Customers must submit refund requests through the official TinyToes support channel.</p>
+        <p>Email: <a href="mailto:hello@tinytoes.in">hello@tinytoes.in</a></p>
+        <p>The request should include:</p>
+        <ul>
+          <li>Customer's registered name and mobile number.</li>
+          <li>Booking or transaction reference.</li>
+          <li>Selected service plan.</li>
+          <li>Reason for cancellation.</li>
+          <li>Relevant supporting details, where applicable.</li>
+        </ul>
+        <p>TinyToes may request additional information to verify the booking and determine refund eligibility.</p>
+
+        <h3>11. Refund Review and Approval</h3>
+        <p>Upon receiving a refund request, TinyToes will review:</p>
+        <ul>
+          <li>Booking and payment records.</li>
+          <li>Caregiver profiles shared.</li>
+          <li>Interview and selection status.</li>
+          <li>Joining confirmation.</li>
+          <li>Total service days completed.</li>
+          <li>Previous replacement history.</li>
+          <li>Reason for cancellation.</li>
+          <li>Applicable contractual and statutory obligations.</li>
+        </ul>
+        <p>Customers will be informed of the outcome and the approved refund amount.</p>
+
+        <h3>12. Refund Processing Timeline</h3>
+        <p>Approved refunds will ordinarily be processed within 7–10 working days of the refund confirmation date.</p>
+        <p>Where applicable law requires an earlier refund, the legally required timeline will take precedence.</p>
+        <p>Refunds will ordinarily be issued to the original payment method.</p>
+        <p>The time required for the amount to reflect in the customer's account may depend on the relevant bank or payment provider.</p>
+
+        <h3>13. Taxes and Payment Adjustments</h3>
+        <p>Refunds will be calculated on the eligible SFF amount.</p>
+        <p>Any GST reversal, adjustment, or credit note will be handled in accordance with applicable Indian tax laws.</p>
+        <p>TinyToes will provide relevant refund and payment documentation where required.</p>
+
+        <h3>14. Exceptional Circumstances</h3>
+        <p>TinyToes may review exceptional circumstances on a case-by-case basis.</p>
+        <p>These may include:</p>
+        <ul>
+          <li>Serious caregiver misconduct.</li>
+          <li>Material misrepresentation.</li>
+          <li>Significant failure to deliver agreed services.</li>
+          <li>Safety-related incidents.</li>
+          <li>Other circumstances requiring special consideration.</li>
+        </ul>
+        <p>TinyToes may offer a replacement, refund, or another appropriate resolution depending on the circumstances and applicable law.</p>
+        <p>Nothing in this Policy restricts customers from pursuing remedies available under applicable consumer protection legislation.</p>
+
+        <h3>15. Changes to the Refund Policy</h3>
+        <p>TinyToes may revise this Refund &amp; Cancellation Policy periodically.</p>
+        <p>Updated versions will be published on the official website.</p>
+        <p>For existing bookings, the policy communicated at the time of booking will ordinarily continue to apply unless a change is required by law or otherwise validly agreed upon.</p>
+
+        <h3>16. Contact Information</h3>
+        <p>For refund requests, cancellations, or related concerns, please contact TinyToes through its official customer support channels.</p>
+        <p>Email: <a href="mailto:hello@tinytoes.in">hello@tinytoes.in</a></p>
+        <p>Website: <a href="{{ url('/') }}">{{ url('/') }}</a></p>
+        <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+      </div>
+    </dialog>
 
     <!-- WhatsApp float -->
     <a
@@ -3054,6 +3270,27 @@
           if (!wasOpen) {
             item.classList.add("open");
             button.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-open-policy]").forEach(function (trigger) {
+        var policyDialog = document.getElementById(trigger.getAttribute("data-open-policy"));
+        if (!policyDialog || typeof policyDialog.showModal !== "function") {
+          return;
+        }
+        trigger.addEventListener("click", function (event) {
+          event.preventDefault();
+          policyDialog.showModal();
+          document.body.classList.add("policy-open");
+          policyDialog.querySelector(".policy-modal-body").scrollTop = 0;
+        });
+        policyDialog.addEventListener("close", function () {
+          document.body.classList.remove("policy-open");
+        });
+        policyDialog.addEventListener("click", function (event) {
+          if (event.target === policyDialog || event.target.closest("[data-close-policy]")) {
+            policyDialog.close();
           }
         });
       });
