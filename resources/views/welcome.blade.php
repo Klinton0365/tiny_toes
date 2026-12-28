@@ -1957,7 +1957,7 @@
       .hero-story .hero-grid { width: min(90%, 1280px); min-height: 620px; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(32px, 6vw, 82px); align-items: center; }
       .hero-story .hero-copy { grid-column: 1; max-width: 580px; padding: 35px 0; }
       .hero-story .tagline { margin-bottom: 19px; color: #7a8f70; font-size: .72rem; letter-spacing: 2px; }
-      .hero-story h1 { margin-bottom: 18px; color: #263a30; font: 700 clamp(3rem, 5.3vw, 5.2rem)/1.01 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+      .hero-story h1 { margin-bottom: 18px; color: #263a30; font: 700 clamp(2.6rem, 4.4vw, 4rem)/1.01 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
       .hero-story h1 span { color: #b8755e; white-space: nowrap; }
       .hero-story h1 span::after { content: none; }
       .hero-story .hero-copy > p { margin-bottom: 23px; color: #72786d; font-size: 1rem; line-height: 1.7; }
@@ -1997,7 +1997,7 @@
         .hero-story { min-height: 0; }
         .hero-story .hero-grid { min-height: 590px; gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
         .hero-story .hero-copy { padding-right: 0; }
-        .hero-story h1 { font-size: clamp(2.8rem, 6vw, 4rem); }
+        .hero-story h1 { font-size: clamp(2rem, 4.4vw, 4rem); }
         .hero-care-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .hero-visual { height: 510px; min-height: 0; }
         .hero-visual-note { right: -7px; }
@@ -2006,7 +2006,7 @@
         .hero-story { min-height: 0; padding: 28px 0 54px; }
         .hero-story .hero-grid { width: 90%; min-height: 0; grid-template-columns: 1fr; gap: 28px; }
         .hero-story .hero-copy { max-width: none; padding: 24px 0 0; }
-        .hero-story h1 { font-size: clamp(2.8rem, 12vw, 4.2rem); }
+        .hero-story h1 { font-size: clamp(1.75rem, 10vw, 4rem); }
         .hero-story .hero-copy > p { font-size: .94rem; }
         .hero-story .hero-cta { flex-direction: column; align-items: stretch; width: 100%; }
         .hero-story .hero-cta .btn, .hero-story .hero-cta .btn-wa { width: 100%; min-width: 0; text-align: center; }
@@ -2113,7 +2113,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="tagline">A little more care in every day</div>
-          <h1>Care that makes<br />room for <span>more.</span></h1>
+          <h1>Your Child’s Comfort, <span>Our Commitment.</span></h1>
           <p>Choose the kind of support your family needs. We’ll help you find a trusted caregiver who makes home feel a little easier.</p>
           <div class="hero-care-picker">
             <span class="hero-picker-label">What kind of care are you looking for?</span>
@@ -2131,7 +2131,7 @@
           <div class="hero-cta">
             <a href="#pricing" class="btn" id="hero-care-cta">Explore plans <span aria-hidden="true">→</span></a>
             <a
-              href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny."
+              href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny."
               class="btn btn-wa"
               target="_blank"
               rel="noopener"
@@ -2196,11 +2196,11 @@
               </div>
             </article>
             <article class="service-row">
-              <img src="{{ asset('images/page/indian-mother-baby.jpg') }}" alt="Indian mother in a sari holding her baby" loading="lazy" />
+              <img src="{{ asset('images/page/flexi-care.jpeg') }}" alt="Caregiver playing with a smiling baby and stacking rings" loading="lazy" />
               <div class="service-row-copy">
                 <div class="service-row-top"><h3>Flexi Care</h3></div>
                 <p>Flexible childcare when your plans need it.</p>
-                <div class="service-price-list"><span>Starting <strong>₹1,000 + GST</strong></span><span>Billed <strong>per day</strong></span></div>
+                <div class="service-price-list"><span>Price <strong>₹2,000 – ₹3,500 + GST</strong></span><span>Billed <strong>per day</strong></span></div>
                 <a href="#contact" class="service-row-link">Book a day <span aria-hidden="true">→</span></a>
               </div>
             </article>
@@ -2258,7 +2258,7 @@
           </div>
           <div class="pgrid">
             <div class="pcard">
-              <div class="pname">Family</div>
+              <div class="pname">Premium</div>
               <div class="pvalid">Valid 6 months</div>
               <div class="pprice">₹14,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
@@ -2269,14 +2269,14 @@
               </div>
               <button
                 class="btn choose"
-                data-plan="Live-In Nanny — Family (6 months)"
+                data-plan="Live-In Nanny — Premium (6 months)"
               >
-                Choose Family
+                Choose Premium
               </button>
             </div>
 
             <div class="pcard featured">
-              <div class="pname">Forever</div>
+              <div class="pname">Signature</div>
               <div class="pvalid">Valid 12 months</div>
               <div class="pprice">₹28,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
@@ -2289,9 +2289,9 @@
               </div>
               <button
                 class="btn choose"
-                data-plan="Live-In Nanny — Forever (12 months)"
+                data-plan="Live-In Nanny — Signature (12 months)"
               >
-                Choose Forever
+                Choose Signature
               </button>
             </div>
           </div>
@@ -2305,7 +2305,7 @@
           </div>
           <div class="pgrid">
             <div class="pcard">
-              <div class="pname">Hello</div>
+              <div class="pname">Essential</div>
               <div class="pvalid">Valid 1 month</div>
               <div class="pprice">₹6,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
@@ -2316,14 +2316,14 @@
               </div>
               <button
                 class="btn choose"
-                data-plan="Day Nanny — Hello (1 month)"
+                data-plan="Day Nanny — Essential (1 month)"
               >
-                Choose Hello
+                Choose Essential
               </button>
             </div>
 
             <div class="pcard">
-              <div class="pname">Together</div>
+              <div class="pname">Comfort</div>
               <div class="pvalid">Valid 3 months</div>
               <div class="pprice">₹8,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
@@ -2336,14 +2336,14 @@
               </div>
               <button
                 class="btn choose"
-                data-plan="Day Nanny — Together (3 months)"
+                data-plan="Day Nanny — Comfort (3 months)"
               >
-                Choose Together
+                Choose Comfort
               </button>
             </div>
 
             <div class="pcard">
-              <div class="pname">Family</div>
+              <div class="pname">Premium</div>
               <div class="pvalid">Valid 6 months</div>
               <div class="pprice">₹14,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
@@ -2356,14 +2356,14 @@
               </div>
               <button
                 class="btn choose"
-                data-plan="Day Nanny — Family (6 months)"
+                data-plan="Day Nanny — Premium (6 months)"
               >
-                Choose Family
+                Choose Premium
               </button>
             </div>
 
             <div class="pcard featured">
-              <div class="pname">Forever</div>
+              <div class="pname">Signature</div>
               <div class="pvalid">Valid 12 months</div>
               <div class="pprice">₹28,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
@@ -2376,9 +2376,9 @@
               </div>
               <button
                 class="btn choose"
-                data-plan="Day Nanny — Forever (12 months)"
+                data-plan="Day Nanny — Signature (12 months)"
               >
-                Choose Forever
+                Choose Signature
               </button>
             </div>
           </div>
@@ -2412,7 +2412,7 @@
             </div>
 
             <div class="pcard featured">
-              <div class="pname">Complete</div>
+              <div class="pname">Premium</div>
               <div class="pvalid">Valid 6 months</div>
               <div class="pprice">₹23,999</div>
               <div class="pgst">+ 18% GST · one-time TinyToes fee</div>
@@ -2425,23 +2425,23 @@
               </div>
               <button
                 class="btn choose"
-                data-plan="Japa Care — Complete (6 months)"
+                data-plan="Japa Care — Premium (6 months)"
               >
-                Choose Complete
+                Choose Premium
               </button>
             </div>
           </div>
         </div>
 
         <!-- Worked example -->
-        <div class="calc-example">
-          <strong>Example — Day Nanny · Family plan (6 months):</strong>
+        {{-- <div class="calc-example">
+          <strong>Example — Day Nanny · Premium plan (6 months):</strong>
           <div class="lines">
             ₹14,999 TinyToes fee + ₹2,700 (18% GST) + ₹90,000 nanny salary
             (₹15,000 × 6 months)
           </div>
                    <span class="total">Total: ₹1,07,699</span>
-        </div>
+        </div> --}}
 
         <!-- FLEXI -->
         <div class="flexi">
@@ -2455,9 +2455,9 @@
               <p class="flexi-range">
                 <strong>Day, Live-In, Japa</strong> · starting at
               </p>
-              <div class="fprice">₹1,000 + GST / day</div>
+              <div class="fprice">₹2,000 + GST / day</div>
               <div class="fsmall">
-                ₹1,000 – ₹2,500 depending on requirement · confirmed before
+                ₹2,000 – ₹3,500 + GST depending on requirement · confirmed before
                 booking
               </div>
               <div class="flexi-points">
@@ -2470,7 +2470,7 @@
               <a href="#contact" class="btn">Book a Day</a>
               <p>Not sure which plan suits your family?</p>
               <a
-                href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20which%20plan%20suits%20my%20family%3F"
+                href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20which%20plan%20suits%20my%20family%3F"
                 class="btn btn-wa"
                 target="_blank"
                 rel="noopener"
@@ -2736,13 +2736,13 @@
               <div class="ic">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.5 10 8.2 8.3 10c1 2.1 2.7 3.8 4.8 4.8l1.8-1.7 4.7 2.8-.7 3.2c-.2.9-1 1.5-1.9 1.4C9.9 19.7 4.3 14.1 3.5 7c-.1-.9.5-1.7 1.4-1.9l2.3-.6Z"/></svg>
               </div>
-              <div>+91 98765 43210</div>
+              <div>+91 87503 85865</div>
             </div>
             <div class="item">
               <div class="ic">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
               </div>
-              <div>hello@tinytoes.in</div>
+              <div>tinytoes.care@hotmail.com</div>
             </div>
             <div class="item">
               <div class="ic">
@@ -2846,7 +2846,7 @@
           <h2>Frequently asked questions</h2>
           <p>Everything you need to know before booking.</p>
           <p>Still have a question?</p>
-          <a href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%20have%20a%20question." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%20have%20a%20question." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </aside>
 
         <div class="faq-list">
@@ -2898,7 +2898,7 @@
           <p>Trusted childcare is just a few steps away.</p>
           <div class="final-cta-actions">
             <a href="#contact" class="btn">Find a Nanny &nbsp;→</a>
-            <a href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
           </div>
         </div>
       </div>
@@ -2932,13 +2932,13 @@
             <div class="ic">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.5 10 8.2 8.3 10c1 2.1 2.7 3.8 4.8 4.8l1.8-1.7 4.7 2.8-.7 3.2c-.2.9-1 1.5-1.9 1.4C9.9 19.7 4.3 14.1 3.5 7c-.1-.9.5-1.7 1.4-1.9l2.3-.6Z"/></svg>
             </div>
-            <div>+91 98765 43210</div>
+            <div>+91 87503 85865</div>
           </div>
           <div class="item">
             <div class="ic">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
             </div>
-            <div>hello@tinytoes.in</div>
+            <div>tinytoes.care@hotmail.com</div>
           </div>
           <div class="item">
             <div class="ic">
@@ -2996,12 +2996,12 @@
               <tr><th>Plan</th><th>Total SFF (Excl. GST)</th><th>Enrollment Fee</th></tr>
             </thead>
             <tbody>
-              <tr><td>Hello</td><td>₹7,999</td><td>₹2,000</td></tr>
-              <tr><td>Together</td><td>₹9,999</td><td>₹3,000</td></tr>
-              <tr><td>Family</td><td>₹15,999</td><td>₹4,000</td></tr>
-              <tr><td>Forever</td><td>₹29,999</td><td>₹5,000</td></tr>
-              <tr><td>Comfort</td><td>₹16,999</td><td>₹4,000</td></tr>
-              <tr><td>Complete</td><td>₹24,999</td><td>₹5,000</td></tr>
+              <tr><td>Essential (1 month)</td><td>₹7,999</td><td>₹2,000</td></tr>
+              <tr><td>Comfort (3 months)</td><td>₹9,999</td><td>₹3,000</td></tr>
+              <tr><td>Premium (6 months)</td><td>₹15,999</td><td>₹4,000</td></tr>
+              <tr><td>Signature (12 months)</td><td>₹29,999</td><td>₹5,000</td></tr>
+              <tr><td>Japa Care — Comfort (3 months)</td><td>₹16,999</td><td>₹4,000</td></tr>
+              <tr><td>Japa Care — Premium (6 months)</td><td>₹24,999</td><td>₹5,000</td></tr>
             </tbody>
           </table>
         </div>
@@ -3100,7 +3100,7 @@
 
         <h3>10. Refund Request Procedure</h3>
         <p>Customers must submit refund requests through the official TinyToes support channel.</p>
-        <p>Email: <a href="mailto:hello@tinytoes.in">hello@tinytoes.in</a></p>
+        <p>Email: <a href="mailto:tinytoes.care@hotmail.com">tinytoes.care@hotmail.com</a></p>
         <p>The request should include:</p>
         <ul>
           <li>Customer's registered name and mobile number.</li>
@@ -3156,16 +3156,16 @@
 
         <h3>16. Contact Information</h3>
         <p>For refund requests, cancellations, or related concerns, please contact TinyToes through its official customer support channels.</p>
-        <p>Email: <a href="mailto:hello@tinytoes.in">hello@tinytoes.in</a></p>
+        <p>Email: <a href="mailto:tinytoes.care@hotmail.com">tinytoes.care@hotmail.com</a></p>
         <p>Website: <a href="{{ url('/') }}">{{ url('/') }}</a></p>
-        <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+        <p>Phone: <a href="tel:+918750385865">+91 87503 85865</a></p>
       </div>
     </dialog>
 
     <!-- WhatsApp float -->
     <a
       class="wa-float"
-      href="https://wa.me/919876543210?text=Hi%20TinyToes%2C%20I%27m%20interested%20in%20your%20services."
+      href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%27m%20interested%20in%20your%20services."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with TinyToes on WhatsApp"
