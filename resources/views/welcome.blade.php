@@ -2131,7 +2131,7 @@
           <div class="hero-cta">
             <a href="#pricing" class="btn" id="hero-care-cta">Explore plans <span aria-hidden="true">→</span></a>
             <a
-              href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny."
+              href="https://wa.me/918750285865?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny."
               class="btn btn-wa"
               target="_blank"
               rel="noopener"
@@ -2470,7 +2470,7 @@
               <a href="#contact" class="btn">Book a Day</a>
               <p>Not sure which plan suits your family?</p>
               <a
-                href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20which%20plan%20suits%20my%20family%3F"
+                href="https://wa.me/918750285865?text=Hi%20TinyToes%2C%20which%20plan%20suits%20my%20family%3F"
                 class="btn btn-wa"
                 target="_blank"
                 rel="noopener"
@@ -2846,7 +2846,7 @@
           <h2>Frequently asked questions</h2>
           <p>Everything you need to know before booking.</p>
           <p>Still have a question?</p>
-          <a href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%20have%20a%20question." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a href="https://wa.me/918750285865?text=Hi%20TinyToes%2C%20I%20have%20a%20question." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </aside>
 
         <div class="faq-list">
@@ -2898,7 +2898,7 @@
           <p>Trusted childcare is just a few steps away.</p>
           <div class="final-cta-actions">
             <a href="#contact" class="btn">Find a Nanny &nbsp;→</a>
-            <a href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a href="https://wa.me/918750285865?text=Hi%20TinyToes%2C%20I%27m%20looking%20for%20a%20nanny." class="btn btn-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
           </div>
         </div>
       </div>
@@ -3158,14 +3158,14 @@
         <p>For refund requests, cancellations, or related concerns, please contact TinyToes through its official customer support channels.</p>
         <p>Email: <a href="mailto:tinytoes.care@hotmail.com">tinytoes.care@hotmail.com</a></p>
         <p>Website: <a href="{{ url('/') }}">{{ url('/') }}</a></p>
-        <p>Phone: <a href="tel:+918750385865">+91 87503 85865</a></p>
+        <p>Phone: <a href="tel:+918750285865">+91 87503 85865</a></p>
       </div>
     </dialog>
 
     <!-- WhatsApp float -->
     <a
       class="wa-float"
-      href="https://wa.me/918750385865?text=Hi%20TinyToes%2C%20I%27m%20interested%20in%20your%20services."
+      href="https://wa.me/918750285865?text=Hi%20TinyToes%2C%20I%27m%20interested%20in%20your%20services."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with TinyToes on WhatsApp"
